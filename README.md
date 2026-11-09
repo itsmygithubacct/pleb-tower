@@ -5,7 +5,7 @@ terminals, built in C11 on the shared Kilix game stack.
 
 Installable on demand from the Kilix content catalog as `pleb-tower`
 (`kilix games play pleb-tower`, or `kilix install pleb-tower`); the catalog pins
-the current `main` commit, `9e4595ee`.
+commit `9e4595ee`.
 
 ![HOLDOUT on Rail Yard: upgraded defenses firing at Array machines during wave 10.](docs/gameplay.png)
 
