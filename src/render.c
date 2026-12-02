@@ -22,6 +22,7 @@
 #define COLOUR_HUD       0x121418u
 
 static ki_td_soft_renderer soft_storage;
+static kilix_asset_image title_art;
 static kilix_asset_image grounds[PT_MAP_COUNT];
 static kilix_asset_image fixture_images[PT_CAMPAIGN_COUNT];
 static kilix_asset_image unit_images[PT_CAMPAIGN_COUNT];
@@ -66,6 +67,7 @@ bool pt_render_init(pt_renderer *renderer, int width, int height)
         pt_render_shutdown(renderer);
         return false;
     }
+    load_image(&title_art, "graphics/bitmaps/signal-station.png", PT_LOGICAL_WIDTH, PT_LOGICAL_HEIGHT);
     for (uint8_t map = 0u; map < PT_MAP_COUNT; ++map)
         load_image(&grounds[map], pt_map(map)->backdrop, 480u, 240u);
     load_image(&fixture_images[0], "graphics/atlases/fixtures-holdout.png", 96u, 96u);
@@ -81,6 +83,7 @@ void pt_render_shutdown(pt_renderer *renderer)
     ki_td_soft_renderer_destroy(renderer->soft);
     free(renderer->display);
     renderer->display = NULL;
+    kilix_asset_image_clear(&title_art);
     for (uint8_t map = 0u; map < PT_MAP_COUNT; ++map)
         kilix_asset_image_clear(&grounds[map]);
     for (size_t i = 0u; i < PT_CAMPAIGN_COUNT; ++i) {
@@ -240,6 +243,14 @@ static void draw_foundation(ki_td_soft_renderer *soft, float x, float y, float c
             ki_td_soft_fill_rect_px(soft, bx, by, 2 * scale, 2 * scale, 0xd1b96cu, 1.0f);
             ki_td_soft_fill_rect_px(soft, bx, by, scale, scale, 0x454947u, 1.0f);
         }
+}
+
+void pt_render_title(pt_renderer *renderer)
+{
+    if (kilix_asset_image_is_valid(&title_art)) {
+        ki_td_rgba8 image = ki_td_rgba8_make(title_art.pixels, PT_LOGICAL_WIDTH, PT_LOGICAL_HEIGHT);
+        ki_td_soft_rgba_px(renderer->soft, 0, 0, &image, 1.0f);
+    }
 }
 
 void pt_render_map_preview(pt_renderer *renderer, uint8_t map, uint8_t campaign,

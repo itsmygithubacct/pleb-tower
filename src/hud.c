@@ -963,40 +963,18 @@ static void apply_cursor_zoom(pt_renderer *renderer, const pt_game *game)
     }
 }
 
-static void draw_title_screen(pt_renderer *renderer,
-                              const ki_td_view *view)
+static void draw_title_screen(pt_renderer *renderer)
 {
-    kilix_ui_style style = ui_style();
-    const char *lines[3] = {
-        "One block. Two sides. Hold the line.",
-        "Every wave is shown before it arrives.",
-        "Fixtures can be destroyed. Plan repairs."
-    };
-    const char *layout_strings[5] = {
-        "PLEB TOWER",
-        "One block. Two sides. Hold the line.",
-        "Every wave is shown before it arrives.",
-        "Fixtures can be destroyed. Plan repairs.",
-        "[ENTER / A] Campaigns   [ESC] Menu"
-    };
-
-    /* kilix-ui's dialogue prompt reserves a fixed 16px at the panel bottom,
-     * so dialogue composites must use the base font height to avoid a
-     * vertically clipped prompt.
-     */
-    set_style_scale(&style, 1);
-    (void)fit_style_to_strings(
-        &style, layout_strings,
-        sizeof layout_strings / sizeof layout_strings[0],
-        464 - style.padding * 2);
-    dim_playfield(renderer);
-    kilix_ui_draw_dialogue(
-        renderer->soft, view, (ki_td_rect){8, 39, 464, 162},
-        &style, panel_skin(), NULL, "PLEB TOWER",
-        lines, sizeof lines / sizeof lines[0],
-        "[ENTER / A] Campaigns   [ESC] Menu");
-    draw_text_center(renderer, PT_LOGICAL_WIDTH / 2, 216,
-                     "[H] How to play   [M] Mute", HUD_COLOUR_ACCENT, 1);
+    pt_render_title(renderer);
+    draw_text(renderer, 18, 22, "MUNICIPAL RELAY SERVICE", 0xfac374u, 1);
+    draw_text(renderer, 16, 44, "PLEB", 0xffe9c2u, 4);
+    draw_text(renderer, 16, 98, "TOWER", 0xffe9c2u, 4);
+    ki_td_soft_fill_rect_px(renderer->soft, 0, 276, PT_LOGICAL_WIDTH, 66,
+                            0x131e29u, 0.95f);
+    ki_td_soft_fill_rect_px(renderer->soft, 16, 288, 3, 38, 0xe7a65bu, 1.0f);
+    draw_text(renderer, 28, 287, "[ENTER / A]  Deploy", 0xffdeb0u, 2);
+    draw_text(renderer, 28, 317, "[H] Field manual    [ESC] Menu    [M] Mute",
+              0xc5d3d1u, 1);
 }
 
 static void draw_help_screen(pt_renderer *renderer, const pt_game *game,
@@ -1529,7 +1507,7 @@ void pt_hud_draw(pt_renderer *renderer, const pt_game *game)
 
     switch ((pt_phase)game->phase) {
     case PT_PHASE_TITLE:
-        draw_title_screen(renderer, &view);
+        draw_title_screen(renderer);
         break;
     case PT_PHASE_HELP:
         draw_help_screen(renderer, game, &view);

@@ -333,6 +333,7 @@ bool pt_render_resize(pt_renderer *renderer, int width, int height);
 void pt_render_frame(pt_renderer *renderer, const pt_game *game, double alpha);
 void pt_render_unit_icon(pt_renderer *renderer, uint8_t campaign, uint16_t kind,
                           int x, int y, int size);
+void pt_render_title(pt_renderer *renderer);
 void pt_render_map_preview(pt_renderer *renderer, uint8_t map, uint8_t campaign,
                             int x, int y, int width);
 bool pt_render_write_ppm(const pt_renderer *renderer, const char *path);
