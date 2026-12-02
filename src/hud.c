@@ -1,8 +1,6 @@
 /* HUD, menus, and game-state screens.
  *
- * Menus and meters are kilix-ui composites. The tiny generated panel skin is
- * a real nine-slice, so panels retain the same layout path as asset-backed
- * production skins without requiring M5 artwork.
+ * Kilix UI draws menus and meters with the instrument panel skin.
  */
 #include "pleb_tower.h"
 

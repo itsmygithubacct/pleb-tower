@@ -378,8 +378,34 @@ static void test_workshop_reaches_authored_neighbors(void)
     PT_CHECK_EQ_INT(right->integrity, right->integrity_max - 6);
 }
 
+static void test_refit_target_selection(void)
+{
+    for (uint16_t kind = 0u; kind < 2u; ++kind) {
+        pt_game game;
+        pt_game_init(&game, 0u, 42u);
+        game.headless = true;
+        game.economy.currency = 1000;
+        const pt_pad_def *pad = pt_game_pad(&game, 1u);
+        float x = (float)pad->x + 0.5f, y = (float)pad->y + 0.5f;
+        PT_CHECK(pt_fixture_place(&game, 1u, kind) && pt_fixture_refit(&game, 1u),
+                 "install specialized weapon");
+        uint16_t wanted = kind == 0u ? 0u : 3u;
+        uint16_t ignored = kind == 0u ? 3u : 0u;
+        (void)pt_units_spawn(&game.units, ignored, x + 0.5f, y);
+        pt_fixtures_update(&game, PT_STEP_SECONDS);
+        PT_CHECK_EQ_INT(game.projectiles.live, 0);
+        pt_unit *target = pt_units_spawn(&game.units, wanted, x + 1.0f, y);
+        pt_fixtures_update(&game, PT_STEP_SECONDS);
+        PT_CHECK_EQ_INT(game.projectiles.live, 1);
+        PT_CHECK(target && game.projectiles.slots[0].target_serial == target->serial &&
+                 game.projectiles.slots[0].splash_radius > 0.0f,
+                 "refitted gun fires a blast at the intended plane");
+    }
+}
+
 void pt_test_fixture(void)
 {
+    test_refit_target_selection();
     test_place_upgrade_sell_arithmetic();
     test_sell_refund_floors();
     test_upgrades_extend_reach();

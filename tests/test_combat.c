@@ -323,8 +323,28 @@ static void test_suppressor_destroys_fixture_on_time(void)
     PT_CHECK_EQ_INT(suppressor->halted, 0);
 }
 
+static void test_lock_tender_rupture(void)
+{
+    pt_game game;
+    pt_game_init(&game, 0u, 42u);
+    game.headless = true;
+    game.units.health_percent = 140u;
+    pt_unit *tender = pt_units_spawn(&game.units, 9u, 5.0f, 5.0f);
+    PT_CHECK(tender && tender->integrity_max == 1008, "endless health applies to the tender");
+    if (!tender) return;
+    (void)pt_combat_apply_damage(&game, tender, 590, PT_DAMAGE_PIERCE, 0u);
+    PT_CHECK(tender->threshold_fired && game.shake_remaining > 0.0f,
+             "scaled tank ruptures when it falls below half health");
+    PT_CHECK_EQ_INT(game.units.live, 3);
+    PT_CHECK_EQ_INT(game.units.slots[1].kind, 3);
+    PT_CHECK_EQ_INT(game.units.slots[2].kind, 3);
+    (void)pt_combat_apply_damage(&game, tender, 10, PT_DAMAGE_PIERCE, 0u);
+    PT_CHECK_EQ_INT(game.units.live, 3);
+}
+
 void pt_test_combat(void)
 {
+    test_lock_tender_rupture();
     test_step_1_base_damage_for_tier();
     test_step_2_largest_support_buff();
     test_step_3_vulnerability_hook_is_neutral_in_v1();
