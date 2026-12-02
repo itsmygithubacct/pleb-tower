@@ -73,7 +73,7 @@ static bool buy(pt_game *game, pt_input_state *input, const purchase *item)
 static void screenshot(pt_game *game, const char *path)
 {
     pt_renderer renderer;
-    if (!pt_render_init(&renderer, 960, 540)) {
+    if (!pt_render_init(&renderer, PT_LOGICAL_WIDTH, PT_LOGICAL_HEIGHT)) {
         PT_CHECK(false, "initialize playthrough render");
         return;
     }
@@ -104,9 +104,11 @@ static void play_campaign(pt_game *game, pt_input_state *input,
         if (game->phase == PT_PHASE_WAVE && game->wave.index % 2u == 1u && game->speed != 2u)
             tap(game, input, 'f');
         pt_game_advance(game, PT_STEP_SECONDS);
-        if (!rendered && game->units.live >= 3u && game->projectiles.live > 0u) {
-            screenshot(game, game->campaign == 0u ?
-                "build/holdout-combat.ppm" : "build/cordon-combat.ppm");
+        if (!rendered && game->wave.index >= 3u && game->units.live >= 3u && game->projectiles.live > 0u) {
+            char path[96];
+            (void)snprintf(path, sizeof path, "build/%s-%s-combat.ppm",
+                pt_map(game->board.map)->id, pt_game_campaign(game)->id);
+            screenshot(game, path);
             rendered = true;
         }
         ++ticks;

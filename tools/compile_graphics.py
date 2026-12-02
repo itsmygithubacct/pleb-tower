@@ -309,6 +309,27 @@ def cook(spec: SheetSpec, verbose: bool) -> dict | None:
     }
 
 
+STANDALONE = {
+    "signal-station": (480, 342), "instrument-panel": (80, 80),
+    "pulse-fork": (32, 32), "sky-bell": (32, 32), "lock-tender": (32, 32),
+}
+
+
+def standalone_records():
+    records = []
+    for name, (width, height) in STANDALONE.items():
+        path = BITMAPS / f"{name}.png"
+        with Image.open(path) as image:
+            if image.size != (width, height):
+                raise ValueError(f"{name} must be {width} by {height} pixels")
+            if width == 32 and image.convert("RGBA").getchannel("A").getextrema() != (0, 255):
+                raise ValueError(f"{name} needs a transparent silhouette")
+        records.append({"id": name, "path": str(path.relative_to(ROOT)),
+                        "width": width, "height": height,
+                        "sha256": hashlib.sha256(path.read_bytes()).hexdigest()})
+    return records
+
+
 def backdrop_layout_digest(map_id: str) -> str:
     levels = json.loads((ROOT / "content/campaigns.json").read_text())["maps"]
     level = next(m for m in levels if m["id"] == map_id)
@@ -367,6 +388,9 @@ def main(argv: list[str]) -> int:
         bad = 0
         levels = json.loads((ROOT / "content/campaigns.json").read_text())["maps"]
         expected_maps = {level["id"]: level["backdrop"] for level in levels}
+        if standalone_records() != data.get("standalone"):
+            print("graphics: interface or sprite checksum drift", file=sys.stderr)
+            bad += 1
         actual_maps = {entry["id"]: entry["path"] for entry in data.get("bitmaps", [])}
         if actual_maps != expected_maps:
             print("graphics: every map must have its authored backdrop in the manifest", file=sys.stderr)
@@ -429,6 +453,7 @@ def main(argv: list[str]) -> int:
         },
         "atlases": atlases,
         "bitmaps": bitmaps,
+        "standalone": standalone_records(),
     }
     MANIFEST.parent.mkdir(parents=True, exist_ok=True)
     MANIFEST.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")

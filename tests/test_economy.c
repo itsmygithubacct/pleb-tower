@@ -210,9 +210,31 @@ static void test_records_round_trip_and_corrupt_defaults(void)
             PT_CHECK_EQ_INT(loaded.fastest_clear_ms[1][campaign], 0);
             PT_CHECK_EQ_INT(loaded.best_unspent[1][campaign], 0);
         }
-        PT_CHECK(pt_save_store_records(&loaded), "migrated records can be saved as v2");
-        PT_CHECK(pt_save_load_records(&records), "reload migrated v2 records");
+        PT_CHECK(pt_save_store_records(&loaded), "migrated records can be saved in the current format");
+        PT_CHECK(pt_save_load_records(&records), "reload migrated records");
         PT_CHECK(memcmp(&loaded, &records, sizeof loaded) == 0, "migration is durable");
+    }
+
+    {
+        /* Version two contained two districts and no endless scores. */
+        uint8_t legacy[64] = {2u};
+        legacy[34] = 12u; /* Rail Yard / HOLDOUT integrity. */
+        legacy[48] = 1u;  /* Cleared flag. */
+        kilixstate_store store = {0};
+        kilixstate_options options;
+        kilixstate_options_init(&options);
+        options.app_id = "pleb-tower";
+        options.filename = "records.state";
+        options.max_payload = 256u;
+        options.format = KILIXSTATE_FORMAT_CRC32;
+        PT_CHECK(kilixstate_store_init(&store, &options) == KILIXSTATE_OK, "open v2 fixture");
+        PT_CHECK(kilixstate_save(&store, legacy, sizeof legacy) == KILIXSTATE_OK, "write v2 records");
+        kilixstate_store_close(&store);
+        PT_CHECK(pt_save_load_records(&loaded), "load both legacy districts");
+        PT_CHECK_EQ_INT(loaded.best_integrity[1][0], 12);
+        PT_CHECK_EQ_INT(loaded.cleared[1][0], 1);
+        PT_CHECK_EQ_INT(loaded.endless_best[1][0], 0);
+        PT_CHECK_EQ_INT(loaded.runs[3][0], 0);
     }
 
     PT_CHECK(join_test_path(app_directory, sizeof app_directory,

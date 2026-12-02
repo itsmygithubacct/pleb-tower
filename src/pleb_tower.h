@@ -1,7 +1,6 @@
 /* Pleb Tower — shared game types.
  *
- * This header is the interface contract for every module. Design reference:
- * ~/research/gpu_terminal/games/pleb-tower/design/GAME_DESIGN.md
+ * This header is the interface contract for game modules.
  *
  * Rules that hold everywhere in this tree:
  *   - Zero allocation after load in the update and render paths.
@@ -327,6 +326,8 @@ int pt_simulate_map_file(uint8_t map, uint8_t campaign, const char *path);
 /* --------------------------------------------------------------- render -- */
 
 struct ki_td_soft_renderer;
+struct ki_td_nine_slice;
+const struct ki_td_nine_slice *pt_panel_skin(void);
 
 typedef struct pt_renderer {
     struct ki_td_soft_renderer *soft;

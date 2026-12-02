@@ -97,6 +97,8 @@ static void spawn_scheduled_unit(pt_game *game, const pt_wave_def *wave)
     float y = (float)campaign->spawn_y + 0.5f;
 
     pt_unit *unit = pt_units_spawn(&game->units, kind, x, y);
+    if (unit && !game->headless && campaign->units[kind].on_threshold.active)
+        pt_audio_cue(PT_CUE_UNIT_BOSS_ENTRANCE);
     if (unit && wave->health_percent != 100u) {
         unit->integrity_max = (int32_t)((int64_t)unit->integrity_max * wave->health_percent / 100);
         unit->integrity = unit->integrity_max;

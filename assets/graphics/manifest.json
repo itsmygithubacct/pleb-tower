@@ -240,5 +240,42 @@
       },
       "prompt_brief": "Scenery authored around the exact Salt Steps road. Six waves across the salt pans. Cover both stairs. Foundations are drawn at runtime at exact build coordinates."
     }
+  ],
+  "standalone": [
+    {
+      "id": "signal-station",
+      "path": "assets/graphics/bitmaps/signal-station.png",
+      "width": 480,
+      "height": 342,
+      "sha256": "f4b3423875c4be91f19233231f30f95a3b638bfe6b5e3d56168c4d1fa84b0d0f"
+    },
+    {
+      "id": "instrument-panel",
+      "path": "assets/graphics/bitmaps/instrument-panel.png",
+      "width": 80,
+      "height": 80,
+      "sha256": "6998519bbf0ed58e6a779d9afe5fab9d8201dba3fed3b274285c3e73c3e3bb9c"
+    },
+    {
+      "id": "pulse-fork",
+      "path": "assets/graphics/bitmaps/pulse-fork.png",
+      "width": 32,
+      "height": 32,
+      "sha256": "efff21826ede5ce0b201aeedb3724350fe7954ac1d6a9659096fd9754e7a02c9"
+    },
+    {
+      "id": "sky-bell",
+      "path": "assets/graphics/bitmaps/sky-bell.png",
+      "width": 32,
+      "height": 32,
+      "sha256": "98cd90c27f2845706985c4af70887f892bfa401aed5f4cac13acaaeb7f60752b"
+    },
+    {
+      "id": "lock-tender",
+      "path": "assets/graphics/bitmaps/lock-tender.png",
+      "width": 32,
+      "height": 32,
+      "sha256": "9deb6585e62e3bc4e83f44d36d6daae422b62e4df6633c6691018aacb6620c03"
+    }
   ]
 }

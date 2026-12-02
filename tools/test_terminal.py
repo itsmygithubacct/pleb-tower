@@ -196,6 +196,14 @@ def main():
             terminal.logical_click(176, 44, changed=True)
             rail_selection = terminal.save("rail-selection")
             assert rail_selection != map_selection, "Rail Yard tab did not select map"
+            terminal.logical_click(286, 44, changed=True)
+            terminal.save("silt-lock-selection")
+            terminal.logical_click(404, 44, changed=True)
+            terminal.save("salt-steps-selection")
+            terminal.logical_click(220, 288, changed=True)
+            endless = terminal.save("endless-selection")
+            terminal.key(ord("t"))
+            assert terminal.frame[2] != endless, "mode toggle failed"
             terminal.logical_click(20, 44, changed=True)
             terminal.logical_click(100, 315, changed=True)
             ready = terminal.save("ready")
@@ -298,7 +306,7 @@ def main():
             terminal.pump(0.3)
             assert terminal.process.wait(timeout=3) == 0, "game did not exit successfully"
             assert termios.tcgetattr(terminal.slave) == terminal.initial_termios, "game did not restore terminal state"
-            print(f"PASS terminal: probe, menus, lock, both maps, restart, hover previews, purchases, safe confirmation, zoom, HUD help, field guide, 2x combat, resize, Escape menu, Q ignored, menu exit ({terminal.frame_count} decoded frames)")
+            print(f"PASS terminal: probe, menus, lock, four map previews, endless toggle, restart, hover previews, purchases, safe confirmation, zoom, HUD help, field guide, 2x combat, resize, Escape menu, Q ignored, menu exit ({terminal.frame_count} decoded frames)")
         finally:
             terminal.close()
 

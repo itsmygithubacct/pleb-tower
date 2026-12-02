@@ -19,7 +19,7 @@
 #include <string.h>
 
 #define HUD_COLOUR_PANEL UINT32_C(0x121418)
-#define HUD_COLOUR_BORDER UINT32_C(0x7fa05a)
+#define HUD_COLOUR_BORDER UINT32_C(0x567d78)
 #define HUD_COLOUR_TEXT UINT32_C(0xf3ead3)
 #define HUD_COLOUR_MUTED UINT32_C(0x9ca3aa)
 #define HUD_COLOUR_ACCENT UINT32_C(0xe8bd64)
@@ -94,15 +94,6 @@ bool pt_hud_next_wave_item_text(const pt_game *game, size_t item_index,
 bool pt_hud_layout_audit(unsigned int text_scale);
 bool pt_hud_menu_render_test(const char *path);
 
-static const uint8_t panel_pixels[3u * 3u * 4u] = {
-    0x7f, 0xa0, 0x5a, 0xff,  0x7f, 0xa0, 0x5a, 0xff,
-    0x7f, 0xa0, 0x5a, 0xff,
-    0x7f, 0xa0, 0x5a, 0xff,  0x12, 0x14, 0x18, 0xff,
-    0x7f, 0xa0, 0x5a, 0xff,
-    0x7f, 0xa0, 0x5a, 0xff,  0x7f, 0xa0, 0x5a, 0xff,
-    0x7f, 0xa0, 0x5a, 0xff
-};
-
 static uint32_t zoom_snapshot[
     (size_t)PT_LOGICAL_WIDTH * (size_t)PT_PLAYFIELD_HEIGHT];
 
@@ -119,20 +110,6 @@ static ki_td_view logical_view(void)
     view.logical_height = PT_LOGICAL_HEIGHT;
     view.scale = 1.0f;
     return view;
-}
-
-static const ki_td_nine_slice *panel_skin(void)
-{
-    static ki_td_nine_slice skin;
-    static bool initialized;
-
-    if (!initialized) {
-        ki_td_rgba8 image =
-            ki_td_rgba8_make(panel_pixels, 3, 3);
-        initialized = ki_td_nine_slice_init(
-            &skin, &image, 1, 1, 1, 1);
-    }
-    return initialized ? &skin : NULL;
 }
 
 static kilix_ui_style ui_style(void)
@@ -562,7 +539,7 @@ static void draw_wave_preview(pt_renderer *renderer, const pt_game *game,
         renderer->soft, view,
         (ki_td_rect){HUD_PREVIEW_X, top,
                      HUD_PREVIEW_WIDTH, PT_HUD_PREVIEW_HEIGHT - 2},
-        &style, panel_skin());
+        &style, pt_panel_skin());
     x = HUD_PREVIEW_X + HUD_PANEL_PADDING;
     y = top + HUD_PANEL_PADDING;
     draw_text(renderer, x, y, "NEXT [I]", HUD_COLOUR_MUTED, layout.scale);
@@ -726,7 +703,7 @@ static void draw_selected_card(pt_renderer *renderer, const pt_game *game,
                         (ki_td_rect){HUD_SELECTED_X, HUD_SELECTED_Y,
                                      HUD_SELECTED_WIDTH,
                                      HUD_SELECTED_HEIGHT},
-                        &style, panel_skin());
+                        &style, pt_panel_skin());
     if (definition != NULL)
         selected_summary(game, fixture, detail, sizeof detail);
     else if (game->cursor.pad != 0u)
@@ -797,7 +774,7 @@ static void draw_build_menu(pt_renderer *renderer, const pt_game *game,
         renderer->soft, view,
         (ki_td_rect){HUD_MENU_X, HUD_BUILD_Y,
                      HUD_BUILD_WIDTH, HUD_BUILD_HEIGHT},
-        &style, panel_skin(), &focus, items, PT_ROLE_COUNT,
+        &style, pt_panel_skin(), &focus, items, PT_ROLE_COUNT,
         campaign != NULL ? campaign->currency_name : "Funds",
         game->economy.currency);
     char description[PT_DESCRIPTION_LINES][PT_DESCRIPTION_CAPACITY];
@@ -913,9 +890,13 @@ static void draw_inspector(pt_renderer *renderer, const pt_game *game,
         renderer->soft, view,
         (ki_td_rect){HUD_MENU_X, HUD_INSPECTOR_Y,
                      HUD_INSPECTOR_WIDTH, HUD_INSPECTOR_HEIGHT},
-        &style, panel_skin(), &focus, commands, PT_INSPECT_COUNT);
+        &style, pt_panel_skin(), &focus, commands, PT_INSPECT_COUNT);
     char description[PT_DESCRIPTION_LINES][PT_DESCRIPTION_CAPACITY];
     if (pt_fixture_describe(game, fixture, true, description)) {
+        if (fixture->tier == 0u && pt_refit_name(definition))
+            (void)snprintf(description[3], sizeof description[3], "%s",
+                definition->role == PT_ROLE_RAPID ? "[V] Pulse Fork: ground blasts, shorter reach." :
+                "[V] Sky Bell: targets air, longer reach.");
         ki_td_soft_line_px(renderer->soft, 14, 163, 466, 163, 1, HUD_COLOUR_BORDER, 0.7f);
         for (int line = 0; line < PT_DESCRIPTION_LINES; ++line)
             draw_text(renderer, 14, 166 + line * 17, description[line],
@@ -993,10 +974,10 @@ static void draw_help_screen(pt_renderer *renderer, const pt_game *game,
         "Select a green pad; ENTER opens the shop.",
         "Arrows / WASD: move    ENTER / click: choose",
         "ESC: menu / back      P: pause    Z: zoom",
-        "U: upgrade   R: repair   BACKSPACE: sell",
+        "U: upgrade  V: refit  R: repair  BACKSPACE: sell",
         "T: aim  TAB: wave  F: speed  I: intel  M: mute",
-        "Two Rail Spikes at the lower-left hairpin.",
-        "Drones: Jammers. Shooters: Floodlights.",
+        "Inside bends give guns a second shot.",
+        "Inspect a new gun to choose its upgrade path.",
         "Workshops boost and repair nearby towers.",
         "First wave waits for TAB. Take your time."
     };
@@ -1012,7 +993,7 @@ static void draw_help_screen(pt_renderer *renderer, const pt_game *game,
     set_style_scale(&style, 1);
     dim_playfield(renderer);
     kilix_ui_draw_panel(renderer->soft, view,
-        (ki_td_rect){8, 4, 464, 232}, &style, panel_skin());
+        (ki_td_rect){8, 4, 464, 232}, &style, pt_panel_skin());
     draw_text_center(renderer, 240, 10, "HOW TO HOLD THE BLOCK",
                      HUD_COLOUR_ACCENT, 1);
     for (size_t i = 0u; i < sizeof lines / sizeof lines[0]; ++i)
@@ -1033,7 +1014,7 @@ static void draw_intel_screen(pt_renderer *renderer, const pt_game *game,
     set_style_scale(&style, 1);
     dim_playfield(renderer);
     kilix_ui_draw_panel(renderer->soft, view,
-        (ki_td_rect){8, 4, 464, PT_LOGICAL_HEIGHT - 8}, &style, panel_skin());
+        (ki_td_rect){8, 4, 464, PT_LOGICAL_HEIGHT - 8}, &style, pt_panel_skin());
     draw_text_center(renderer, 240, 12, "ENEMY FIELD GUIDE - PAUSED", HUD_COLOUR_MUTED, 1);
     pt_render_unit_icon(renderer, game->campaign, kind, 28, 36, 40);
     draw_text_center(renderer, 240, 38, unit->name, HUD_COLOUR_ACCENT,
@@ -1054,7 +1035,7 @@ static void draw_intel_screen(pt_renderer *renderer, const pt_game *game,
     const int widths[] = {144, 144, 128};
     for (int i = 0; i < 3; ++i) {
         kilix_ui_draw_panel(renderer->soft, view,
-            (ki_td_rect){xs[i], PT_INTEL_NAV_Y, widths[i], 24}, &style, panel_skin());
+            (ki_td_rect){xs[i], PT_INTEL_NAV_Y, widths[i], 24}, &style, pt_panel_skin());
         draw_text_center(renderer, xs[i] + widths[i] / 2, PT_INTEL_NAV_Y + 4,
             labels[i], HUD_COLOUR_ACCENT, 1);
     }
@@ -1098,7 +1079,7 @@ static void draw_campaign_screen(pt_renderer *renderer,
                          clamp_text_scale(pt_input_text_scale())));
     kilix_ui_draw_list(
         renderer->soft, view, (ki_td_rect){8, 70, 464, 104},
-        &style, panel_skin(), &focus, items, enabled, PT_CAMPAIGN_COUNT);
+        &style, pt_panel_skin(), &focus, items, enabled, PT_CAMPAIGN_COUNT);
     {
         kilix_ui_prompt prompts[2] = {
             {"ENTER / A", "Maps", true},
@@ -1126,15 +1107,15 @@ static void draw_map_screen(pt_renderer *renderer, const ki_td_view *view)
     for (uint8_t i = 0u; i < PT_MAP_COUNT; ++i) {
         int x = 8 + (int)i * PT_MAP_TAB_WIDTH;
         kilix_ui_draw_panel(renderer->soft, view,
-            (ki_td_rect){x, PT_MAP_TABS_Y, PT_MAP_TAB_WIDTH - 8, 24}, &style, panel_skin());
+            (ki_td_rect){x, PT_MAP_TABS_Y, PT_MAP_TAB_WIDTH - 8, 24}, &style, pt_panel_skin());
         (void)snprintf(text, sizeof text, "%s%s", i == map ? "> " : "", pt_map(i)->name);
         draw_text_center(renderer, x + (PT_MAP_TAB_WIDTH - 8) / 2, PT_MAP_TABS_Y + 5,
                           text, i == map ? HUD_COLOUR_ACCENT : HUD_COLOUR_MUTED, 1);
     }
     pt_render_map_preview(renderer, map, campaign, 82, 64, 316);
     draw_text_center(renderer, 240, 230, level->description, HUD_COLOUR_TEXT, 1);
-    (void)snprintf(text, sizeof text, "%u build pads  |  Purple: entry  |  Blue: defend",
-                    (unsigned int)level->pad_count);
+    (void)snprintf(text, sizeof text, "%u waves   %u pads   Purple: entry   Blue: hub",
+                    (unsigned int)pt_campaign_on_map(map, campaign)->wave_count, (unsigned int)level->pad_count);
     draw_text_center(renderer, 240, 247, text, HUD_COLOUR_MUTED, 1);
     if (records->cleared[map][campaign]) {
         uint32_t seconds = records->fastest_clear_ms[map][campaign] / 1000u;
@@ -1151,9 +1132,9 @@ static void draw_map_screen(pt_renderer *renderer, const ki_td_view *view)
     draw_text_center(renderer, 240, 268, text, HUD_COLOUR_GOOD, 1);
     draw_text_center(renderer, 240, 285, pt_input_endless() ? "[T / X] Endless   < > Map" : "[T / X] Campaign   < > Map", HUD_COLOUR_ACCENT, 1);
     kilix_ui_draw_panel(renderer->soft, view,
-        (ki_td_rect){16, PT_MAP_DEPLOY_Y, 304, 24}, &style, panel_skin());
+        (ki_td_rect){16, PT_MAP_DEPLOY_Y, 304, 24}, &style, pt_panel_skin());
     kilix_ui_draw_panel(renderer->soft, view,
-        (ki_td_rect){336, PT_MAP_DEPLOY_Y, 128, 24}, &style, panel_skin());
+        (ki_td_rect){336, PT_MAP_DEPLOY_Y, 128, 24}, &style, pt_panel_skin());
     draw_text_center(renderer, 168, PT_MAP_DEPLOY_Y + 5, "[ENTER / A] Deploy", HUD_COLOUR_ACCENT, 1);
     draw_text_center(renderer, 400, PT_MAP_DEPLOY_Y + 5, "[ESC / B] Back", HUD_COLOUR_MUTED, 1);
 }
@@ -1166,7 +1147,7 @@ static void draw_pause_screen(pt_renderer *renderer,
     char volume[40], difficulty[48];
     const char *names[] = {"Standard", "Storm", "Calm"};
     (void)snprintf(volume, sizeof volume, "Volume     %u%%", (unsigned)(settings->gain_sfx * 100.0f));
-    (void)snprintf(difficulty, sizeof difficulty, "Next run   %s", names[settings->difficulty]);
+    (void)snprintf(difficulty, sizeof difficulty, "Difficulty (next run)   %s", names[settings->difficulty]);
     const char *items[PT_PAUSE_MENU_COUNT] = {
         "Resume operation", "Restart campaign", "Choose campaign", "Exit game",
         volume, difficulty, settings->schematic ? "Renderer   Schematic" : "Renderer   Illustrated",
@@ -1192,13 +1173,13 @@ static void draw_pause_screen(pt_renderer *renderer,
                          clamp_text_scale(pt_input_text_scale())));
     kilix_ui_draw_list(
         renderer->soft, view, (ki_td_rect){8, 73, 464, 156},
-        &style, panel_skin(), &focus, items, enabled, PT_PAUSE_MENU_COUNT);
+        &style, pt_panel_skin(), &focus, items, enabled, PT_PAUSE_MENU_COUNT);
     {
         kilix_ui_prompt prompts[2] = {
             {"P / ESC", "Resume", true}, {"ENTER / A", "Choose", true}
         };
         kilix_ui_draw_prompts(
-            renderer->soft, view, 30, 235, 420, &style,
+            renderer->soft, view, 30, 248, 420, &style,
             prompts, sizeof prompts / sizeof prompts[0]);
     }
 }
@@ -1246,7 +1227,7 @@ static void draw_outcome_screen(pt_renderer *renderer,
     dim_playfield(renderer);
     kilix_ui_draw_dialogue(
         renderer->soft, view, (ki_td_rect){8, 38, 464, 172},
-        &style, panel_skin(), NULL,
+        &style, pt_panel_skin(), NULL,
         game->phase == PT_PHASE_VICTORY ?
             "VICTORY - SCORE" : "DEFEAT - SCORE",
         lines, sizeof lines / sizeof lines[0],
@@ -1516,9 +1497,7 @@ void pt_hud_draw(pt_renderer *renderer, const pt_game *game)
         return;
     }
     apply_cursor_zoom(renderer, game);
-    if (game->phase == PT_PHASE_BUILD ||
-        game->phase == PT_PHASE_WAVE ||
-        game->phase == PT_PHASE_PAUSE)
+    if (game->phase == PT_PHASE_BUILD || game->phase == PT_PHASE_WAVE)
         draw_hud_strip(renderer, game, &view);
 
     if (game->phase == PT_PHASE_BUILD || game->phase == PT_PHASE_WAVE) {

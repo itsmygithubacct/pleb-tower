@@ -177,7 +177,6 @@ static void configure_actions(void)
     bind_key(PT_ACTION_CANCEL, KITTYKB_KEY_ESCAPE);
     bind_key(PT_ACTION_CYCLE, (uint32_t)'t');
     bind_key(PT_ACTION_REFIT, (uint32_t)'v');
-    bind_button(PT_ACTION_REFIT, 8u);
     bind_key(PT_ACTION_UPGRADE, (uint32_t)'u');
     bind_key(PT_ACTION_REPAIR, (uint32_t)'r');
     bind_key(PT_ACTION_SELL, KITTYKB_KEY_BACKSPACE);
@@ -368,6 +367,11 @@ void pt_input_gamepad_event(pt_input_state *input,
 
     /* LB + A is Sell. Clear the individual LB/A meanings when the chord is
      * completed in the same input batch. */
+    if (pressed && event->control == 3u && ui.left_bumper) {
+        input->upgrade = false;
+        input->refit = true;
+        ui.left_bumper_used = true;
+    }
     if (pressed && event->control == 0u && ui.left_bumper) {
         input->confirm = false;
         input->sell = true;
@@ -726,7 +730,8 @@ static void direct_fixture_actions(pt_game *game,
                                    const pt_input_state *input)
 {
     if (game->cursor.pad == 0u) return;
-    if (input->refit) (void)pt_fixture_refit(game, game->cursor.pad);
+    if (input->refit && !pt_fixture_refit(game, game->cursor.pad) && !game->headless)
+        pt_audio_cue(PT_CUE_UI_INVALID);
     if (input->upgrade)
         (void)pt_fixture_upgrade(game, game->cursor.pad);
     if (input->repair)
@@ -948,11 +953,18 @@ void pt_input_apply(pt_game *game, pt_input_state *input)
         if (input->confirm) pt_audio_cue(PT_CUE_UI_CONFIRM);
         if (input->cancel) pt_audio_cue(PT_CUE_UI_CANCEL);
     }
+    if (game->endless && game->phase == PT_PHASE_BUILD &&
+        game->cleared_waves > ui.records.endless_best[game->board.map][game->campaign]) {
+        pt_save_note_run(&ui.records, game, false);
+        (void)pt_save_store_records(&ui.records);
+    }
     note_outcome(game);
     if (input->intel && (game->phase == PT_PHASE_BUILD || game->phase == PT_PHASE_WAVE)) {
         ui.intel_return = game->phase;
         if (!ui.primary_click) {
             uint16_t next = (uint16_t)(game->wave.index + (game->phase == PT_PHASE_WAVE ? 1u : 0u));
+            if (game->endless && next == pt_game_campaign(game)->wave_count)
+                next = (uint16_t)(next - 4u);
             const pt_wave_def *wave = pt_game_wave(game, next);
             ui.intel_kind = wave != NULL && wave->group_count > 0u ? wave->groups[0].type : 0u;
         }

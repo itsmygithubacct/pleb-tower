@@ -22,7 +22,14 @@
 #define COLOUR_HUD       0x121418u
 
 static ki_td_soft_renderer soft_storage;
-static kilix_asset_image title_art, refit_art, tender_art;
+static kilix_asset_image title_art, fork_art, bell_art, tender_art, panel_art;
+static ki_td_nine_slice panel;
+
+const ki_td_nine_slice *pt_panel_skin(void)
+{
+    return kilix_asset_image_is_valid(&panel_art) ? &panel : NULL;
+}
+
 static kilix_asset_image grounds[PT_MAP_COUNT];
 static kilix_asset_image fixture_images[PT_CAMPAIGN_COUNT];
 static kilix_asset_image unit_images[PT_CAMPAIGN_COUNT];
@@ -69,8 +76,14 @@ bool pt_render_init(pt_renderer *renderer, int width, int height)
         pt_render_shutdown(renderer);
         return false;
     }
+    load_image(&panel_art, "graphics/bitmaps/instrument-panel.png", 80u, 80u);
+    if (kilix_asset_image_is_valid(&panel_art)) {
+        ki_td_rgba8 image = ki_td_rgba8_make(panel_art.pixels, 80, 80);
+        (void)ki_td_nine_slice_init(&panel, &image, 4, 4, 4, 4);
+    }
     load_image(&tender_art, "graphics/bitmaps/lock-tender.png", 32u, 32u);
-    load_image(&refit_art, "graphics/bitmaps/pulse-fork.png", 32u, 32u);
+    load_image(&bell_art, "graphics/bitmaps/sky-bell.png", 32u, 32u);
+    load_image(&fork_art, "graphics/bitmaps/pulse-fork.png", 32u, 32u);
     load_image(&title_art, "graphics/bitmaps/signal-station.png", PT_LOGICAL_WIDTH, PT_LOGICAL_HEIGHT);
     for (uint8_t map = 0u; map < PT_MAP_COUNT; ++map)
         load_image(&grounds[map], pt_map(map)->backdrop, 480u, 240u);
@@ -88,8 +101,10 @@ void pt_render_shutdown(pt_renderer *renderer)
     free(renderer->display);
     renderer->display = NULL;
     kilix_asset_image_clear(&title_art);
-    kilix_asset_image_clear(&refit_art);
+    kilix_asset_image_clear(&bell_art);
+    kilix_asset_image_clear(&fork_art);
     kilix_asset_image_clear(&tender_art);
+    kilix_asset_image_clear(&panel_art);
     for (uint8_t map = 0u; map < PT_MAP_COUNT; ++map)
         kilix_asset_image_clear(&grounds[map]);
     for (size_t i = 0u; i < PT_CAMPAIGN_COUNT; ++i) {
@@ -399,7 +414,8 @@ void pt_render_frame(pt_renderer *renderer, const pt_game *game, double alpha)
             ? (float)fixture->integrity / (float)fixture->integrity_max
             : 1.0f;
         const pt_fixture_def *def = pt_fixture_def_at(game->campaign, fixture->kind);
-        const kilix_asset_image *sprite = fixture->refit ? &refit_art : &fixture_images[game->campaign];
+        const kilix_asset_image *sprite = &fixture_images[game->campaign];
+        if (fixture->refit && def) sprite = def->role == PT_ROLE_RAPID ? &fork_art : &bell_art;
         if (!def || !draw_sprite(soft, sprite, fixture->refit ? 0u : def->atlas_row,
                 (float)(pad->x * PT_CELL_PIXELS - 2), (float)(pad->y * PT_CELL_PIXELS - 4),
                 20, 0.55f + 0.45f * damage))

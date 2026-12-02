@@ -308,8 +308,8 @@ def validate_waves(campaign: dict, district: bool = False) -> None:
     cid = campaign["id"]
     waves = campaign["waves"]
     expected = None if district else EXPECTED_WAVES.get(cid)
-    if not 1 <= len(waves) <= 32:
-        fail(19, "campaign needs 1..32 waves")
+    if not 4 <= len(waves) <= 32:
+        fail(19, "campaign needs 4..32 waves")
     if expected is not None and len(waves) != expected:
         fail(19, f"{cid} must have {expected} waves, found {len(waves)}")
     for position, w in enumerate(waves, start=1):
