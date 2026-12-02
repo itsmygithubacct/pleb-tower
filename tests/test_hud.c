@@ -849,8 +849,8 @@ static void test_exit_requires_menu_selection(void)
         tap_key(&game, &input, KITTYKB_KEY_ENTER);
         PT_CHECK(!input.quit && game.phase == phases[phase], "reopening the menu defaults to Resume");
         tap_key(&game, &input, KITTYKB_KEY_ESCAPE);
-        pointer_event(&game, &input, 20, 158, true);
-        PT_CHECK(!input.quit && game.phase == PT_PHASE_PAUSE, "blank space below Exit is inert");
+        pointer_event(&game, &input, 20, 224, true);
+        PT_CHECK(!input.quit && game.phase == PT_PHASE_PAUSE, "blank space below settings is inert");
         if (phase == 0u) {
             for (int row = 0; row < 3; ++row) tap_key(&game, &input, KITTYKB_KEY_DOWN);
             tap_key(&game, &input, KITTYKB_KEY_ENTER);

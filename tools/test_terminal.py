@@ -279,7 +279,7 @@ def main():
             assert terminal.frame[2] == pause, "paused game kept advancing"
             terminal.key(ord("q"))
             assert terminal.process.poll() is None and terminal.frame[2] == pause, "Q quit from pause menu"
-            terminal.logical_click(20, 158)
+            terminal.logical_click(20, 224)
             assert terminal.process.poll() is None and terminal.frame[2] == pause, "blank menu space exited"
             terminal.logical_click(20, 120, changed=True)  # Choose campaign
             terminal.key(13)

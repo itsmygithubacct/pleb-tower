@@ -281,7 +281,8 @@ static uint16_t preview_wave_index(const pt_game *game,
     index = game->wave.index;
     if (game->phase == PT_PHASE_WAVE ||
         (game->phase == PT_PHASE_PAUSE && game->wave.active)) {
-        if (index + 1u >= campaign->wave_count) return UINT16_MAX;
+        if (index + 1u >= campaign->wave_count)
+            return game->endless ? (uint16_t)(campaign->wave_count - 4u) : UINT16_MAX;
         ++index;
     } else if (game->phase != PT_PHASE_BUILD &&
                game->phase != PT_PHASE_PAUSE) {
@@ -643,6 +644,8 @@ static void draw_hud_strip(pt_renderer *renderer, const pt_game *game,
                    campaign != NULL ?
                        (unsigned int)campaign->wave_count : 0u,
                    show_warning ? " AIR!" : "");
+    if (game->endless) (void)snprintf(wave_number, sizeof wave_number, "TIDE %llu",
+        (unsigned long long)game->cleared_waves + 1u);
     draw_text(renderer, 151, PT_PLAYFIELD_HEIGHT + 14,
               wave_number, show_warning ? HUD_COLOUR_ACCENT : HUD_COLOUR_TEXT, 1);
 
@@ -1138,8 +1141,10 @@ static void draw_map_screen(pt_renderer *renderer, const ki_td_view *view)
         (void)snprintf(text, sizeof text, "No clear yet  |  %u runs on this map",
                         (unsigned int)records->runs[map][campaign]);
     }
+    if (pt_input_endless()) (void)snprintf(text, sizeof text, "Endless record   %u waves held",
+        records->endless_best[map][campaign]);
     draw_text_center(renderer, 240, 268, text, HUD_COLOUR_GOOD, 1);
-    draw_text_center(renderer, 240, 285, "ARROWS / D-PAD: choose map", HUD_COLOUR_MUTED, 1);
+    draw_text_center(renderer, 240, 285, pt_input_endless() ? "[T / X] Endless   < > Map" : "[T / X] Campaign   < > Map", HUD_COLOUR_ACCENT, 1);
     kilix_ui_draw_panel(renderer->soft, view,
         (ki_td_rect){16, PT_MAP_DEPLOY_Y, 304, 24}, &style, panel_skin());
     kilix_ui_draw_panel(renderer->soft, view,
@@ -1152,8 +1157,15 @@ static void draw_pause_screen(pt_renderer *renderer,
                               const ki_td_view *view)
 {
     kilix_ui_style style = ui_style();
+    const pt_settings *settings = pt_input_settings();
+    char volume[40], difficulty[48];
+    const char *names[] = {"Standard", "Storm", "Calm"};
+    (void)snprintf(volume, sizeof volume, "Volume     %u%%", (unsigned)(settings->gain_sfx * 100.0f));
+    (void)snprintf(difficulty, sizeof difficulty, "Next run   %s", names[settings->difficulty]);
     const char *items[PT_PAUSE_MENU_COUNT] = {
-        "Resume operation", "Restart campaign", "Choose campaign", "Exit game"
+        "Resume operation", "Restart campaign", "Choose campaign", "Exit game",
+        volume, difficulty, settings->schematic ? "Renderer   Schematic" : "Renderer   Illustrated",
+        settings->reduced_motion ? "Motion     Reduced" : "Motion     Full"
     };
     const char *layout_strings[5] = {
         "Resume operation",
@@ -1161,7 +1173,7 @@ static void draw_pause_screen(pt_renderer *renderer,
         "[P / ESC] Resume  [ENTER / A] Choose"
     };
     kilix_ui_focus focus = draw_focus(PT_PAUSE_MENU_COUNT, pt_input_pause_focus(), PT_PAUSE_MENU_COUNT);
-    bool enabled[PT_PAUSE_MENU_COUNT] = {true, true, true, true};
+    bool enabled[PT_PAUSE_MENU_COUNT] = {true, true, true, true, true, true, true, true};
 
     set_style_scale(&style, 1);
     (void)fit_style_to_strings(
@@ -1174,14 +1186,14 @@ static void draw_pause_screen(pt_renderer *renderer,
                          "PAUSED",
                          clamp_text_scale(pt_input_text_scale())));
     kilix_ui_draw_list(
-        renderer->soft, view, (ki_td_rect){8, 73, 464, 94},
+        renderer->soft, view, (ki_td_rect){8, 73, 464, 156},
         &style, panel_skin(), &focus, items, enabled, PT_PAUSE_MENU_COUNT);
     {
         kilix_ui_prompt prompts[2] = {
             {"P / ESC", "Resume", true}, {"ENTER / A", "Choose", true}
         };
         kilix_ui_draw_prompts(
-            renderer->soft, view, 30, 169, 420, &style,
+            renderer->soft, view, 30, 235, 420, &style,
             prompts, sizeof prompts / sizeof prompts[0]);
     }
 }
@@ -1214,6 +1226,7 @@ static void draw_outcome_screen(pt_renderer *renderer,
                    "Unspent %s: %d",
                    campaign != NULL ? campaign->currency_name : "currency",
                    game->economy.currency);
+    if (game->endless) (void)snprintf(integrity, sizeof integrity, "High tide   %u waves held", game->cleared_waves);
     layout_strings[0] = game->phase == PT_PHASE_VICTORY ?
                         "VICTORY - SCORE" : "DEFEAT - SCORE";
     layout_strings[1] = integrity;

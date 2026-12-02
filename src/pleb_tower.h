@@ -41,7 +41,7 @@ typedef struct pt_game pt_game;
 #define PT_HUD_SPEED_X     424
 #define PT_INTEL_NAV_Y     300
 #define PT_INSPECTOR_Y     31
-#define PT_PAUSE_MENU_COUNT 4
+#define PT_PAUSE_MENU_COUNT 8
 #define PT_MAP_TABS_Y 34
 #define PT_MAP_TAB_WIDTH ((PT_LOGICAL_WIDTH - 16) / PT_MAP_COUNT)
 #define PT_MAP_DEPLOY_Y 304
@@ -93,6 +93,7 @@ float pt_board_distance_at(const pt_board *board, float x, float y);
 typedef struct pt_unit {
     float    x, y;              /* logical cell coordinates */
     int32_t  integrity;
+    int32_t  integrity_max;
     int32_t  shield;
     float    shield_idle;       /* seconds since last damage */
     float    hold_remaining;    /* entangle */
@@ -111,6 +112,7 @@ typedef struct pt_unit_pool {
     pt_unit  slots[PT_MAX_UNITS];
     uint16_t live;
     uint16_t next_serial;
+    unsigned health_percent;
     uint32_t overflow;          /* asserted zero on the authored waves */
     uint8_t  campaign;
 } pt_unit_pool;
@@ -283,6 +285,8 @@ struct pt_game {
     uint64_t            rng;           /* game-owned deterministic PRNG */
     double              elapsed;
     uint32_t            fixtures_lost;
+    bool                endless;
+    uint32_t            cleared_waves;
     bool                headless;
     bool                outcome_recorded; /* one score per run, including UI reloads */
 };
@@ -371,6 +375,7 @@ uint16_t pt_input_intel_kind(void);
 uint8_t pt_input_selected_map(void);
 uint8_t pt_input_selected_campaign(void);
 bool pt_input_reduced_motion(void);
+bool pt_input_endless(void);
 void pt_input_zoom_origin(const pt_game *game, int *x, int *y);
 void pt_input_gamepad_event(pt_input_state *input,
                             const struct kittyin_gamepad_event *event);
@@ -394,6 +399,7 @@ typedef struct pt_records {
     uint32_t fastest_clear_ms[PT_MAP_COUNT][PT_CAMPAIGN_COUNT];
     uint32_t best_unspent[PT_MAP_COUNT][PT_CAMPAIGN_COUNT];
     uint32_t runs[PT_MAP_COUNT][PT_CAMPAIGN_COUNT];
+    uint32_t endless_best[PT_MAP_COUNT][PT_CAMPAIGN_COUNT];
     uint8_t  cleared[PT_MAP_COUNT][PT_CAMPAIGN_COUNT];
 } pt_records;
 
@@ -405,8 +411,13 @@ typedef struct pt_settings {
     uint8_t text_scale;         /* 1..3 */
     bool    reduced_motion;
     bool    zoom_default;
+    bool    schematic;
+    uint8_t difficulty; /* standard, storm, calm */
 } pt_settings;
 
+const pt_settings *pt_input_settings(void);
+unsigned pt_difficulty_health(uint8_t difficulty);
+void pt_audio_apply_settings(const pt_settings *settings);
 void pt_settings_defaults(pt_settings *settings);
 bool pt_save_load_settings(pt_settings *settings);
 bool pt_save_store_settings(const pt_settings *settings);

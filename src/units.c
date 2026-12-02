@@ -21,6 +21,7 @@ void pt_units_reset(pt_unit_pool *pool, uint8_t campaign)
     if (!pool) return;
     memset(pool, 0, sizeof *pool);
     pool->next_serial = 1u;
+    pool->health_percent = 100u;
     pool->campaign = campaign < PT_CAMPAIGN_COUNT ? campaign : 0u;
 }
 
@@ -45,7 +46,9 @@ pt_unit *pt_units_spawn(pt_unit_pool *pool, uint16_t kind, float x, float y)
         memset(unit, 0, sizeof *unit);
         unit->x = x;
         unit->y = y;
-        unit->integrity = def->integrity;
+        unit->integrity_max = (int32_t)((int64_t)def->integrity * pool->health_percent / 100);
+        if (unit->integrity_max < 1) unit->integrity_max = 1;
+        unit->integrity = unit->integrity_max;
         unit->shield = def->shield;
         unit->kind = kind;
         if (pool->next_serial == 0u) pool->next_serial = 1u;
@@ -93,7 +96,11 @@ static void spawn_scheduled_unit(pt_game *game, const pt_wave_def *wave)
     float x = (float)campaign->spawn_x + 0.5f;
     float y = (float)campaign->spawn_y + 0.5f;
 
-    (void)pt_units_spawn(&game->units, kind, x, y);
+    pt_unit *unit = pt_units_spawn(&game->units, kind, x, y);
+    if (unit && wave->health_percent != 100u) {
+        unit->integrity_max = (int32_t)((int64_t)unit->integrity_max * wave->health_percent / 100);
+        unit->integrity = unit->integrity_max;
+    }
     ++game->wave.spawned;
 }
 
@@ -253,9 +260,9 @@ static void update_aura(pt_game *game, pt_unit *source,
         dy = target->y - source->y;
         if (dx * dx + dy * dy > radius_squared) continue;
         target_def = pt_unit_def_at(game->campaign, target->kind);
-        if (!target_def || target->integrity >= target_def->integrity) continue;
-        if (amount >= target_def->integrity - target->integrity)
-            target->integrity = target_def->integrity;
+        if (!target_def || target->integrity >= target->integrity_max) continue;
+        if (amount >= target->integrity_max - target->integrity)
+            target->integrity = target->integrity_max;
         else
             target->integrity += amount;
     }

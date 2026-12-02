@@ -168,6 +168,7 @@ void pt_test_playthrough(void)
     PT_CHECK_EQ_INT(game.campaign, 1);
     PT_CHECK_EQ_INT(game.phase, PT_PHASE_BUILD);
     play_campaign(&game, &input, maple_loop_cordon_orders, sizeof maple_loop_cordon_orders / sizeof maple_loop_cordon_orders[0]);
+    for (uint8_t map = 1u; map < PT_MAP_COUNT; ++map)
     for (uint8_t campaign = 0u; campaign < PT_CAMPAIGN_COUNT; ++campaign) {
         if (game.phase != PT_PHASE_VICTORY) return;
         tap(&game, &input, KITTYKB_KEY_ENTER); /* outcome -> title */
@@ -175,14 +176,18 @@ void pt_test_playthrough(void)
         if (campaign != 0u) tap(&game, &input, KITTYKB_KEY_DOWN);
         tap(&game, &input, KITTYKB_KEY_ENTER);
         PT_CHECK_EQ_INT(game.phase, PT_PHASE_MAP_SELECT);
-        if (pt_input_selected_map() == 0u) tap(&game, &input, KITTYKB_KEY_RIGHT);
+        while (pt_input_selected_map() != map) tap(&game, &input, KITTYKB_KEY_RIGHT);
         screenshot(&game, "build/rail-yard-selection.ppm");
         tap(&game, &input, KITTYKB_KEY_ENTER);
-        PT_CHECK_EQ_INT(game.board.map, 1);
+        PT_CHECK_EQ_INT(game.board.map, map);
         PT_CHECK_EQ_INT(game.campaign, campaign);
         PT_CHECK_EQ_INT(game.phase, PT_PHASE_BUILD);
-        screenshot(&game, "build/rail-yard-ready.ppm");
-        if (campaign == 0u)
+        screenshot(&game, map == 1u ? "build/rail-yard-ready.ppm" : "build/silt-lock-ready.ppm");
+        if (map == 2u && campaign == 0u)
+            play_campaign(&game, &input, silt_lock_holdout_orders, sizeof silt_lock_holdout_orders / sizeof silt_lock_holdout_orders[0]);
+        else if (map == 2u)
+            play_campaign(&game, &input, silt_lock_cordon_orders, sizeof silt_lock_cordon_orders / sizeof silt_lock_cordon_orders[0]);
+        else if (campaign == 0u)
             play_campaign(&game, &input, rail_yard_holdout_orders,
                 sizeof rail_yard_holdout_orders / sizeof rail_yard_holdout_orders[0]);
         else

@@ -15,14 +15,15 @@
 
 #define PT_SAVE_APP_ID "pleb-tower"
 #define PT_RECORDS_FILENAME "records.state"
-#define PT_RECORDS_VERSION UINT32_C(2)
+#define PT_RECORDS_VERSION UINT32_C(3)
 #define PT_RECORDS_MAX_PAYLOAD 256u
 #define PT_RECORDS_V1_BYTES \
     (4u + (size_t)PT_CAMPAIGN_COUNT * (2u + 4u + 4u + 4u + 1u))
-#define PT_RECORDS_V2_BYTES \
-    (4u + (size_t)PT_MAP_COUNT * PT_CAMPAIGN_COUNT * 15u)
+#define PT_RECORDS_V2_BYTES (4u + 2u * PT_CAMPAIGN_COUNT * 15u)
+#define PT_RECORDS_V3_BYTES \
+    (4u + (size_t)PT_MAP_COUNT * PT_CAMPAIGN_COUNT * 19u)
 #define PT_SETTINGS_FILENAME "settings.state"
-#define PT_SETTINGS_VERSION UINT32_C(1)
+#define PT_SETTINGS_VERSION UINT32_C(2)
 #define PT_SETTINGS_MAX_PAYLOAD 64u
 #define PT_SETTINGS_V1_BYTES (4u + 4u * 4u + 1u + 1u + 1u)
 
@@ -80,6 +81,8 @@ void pt_settings_defaults(pt_settings *settings)
     settings->text_scale = 1u;
     settings->reduced_motion = false;
     settings->zoom_default = false;
+    settings->schematic = false;
+    settings->difficulty = 0u;
 }
 
 static bool settings_valid(const pt_settings *settings)
@@ -98,7 +101,7 @@ static bool settings_valid(const pt_settings *settings)
            settings->gain_ui >= 0.0f &&
            settings->gain_ui <= 1.0f &&
            settings->text_scale >= 1u &&
-           settings->text_scale <= 3u;
+           settings->text_scale <= 3u && settings->difficulty < 3u;
 }
 
 static bool write_gain(kilixstate_writer *writer, float gain)
@@ -119,7 +122,7 @@ static bool read_gain(kilixstate_reader *reader, float *gain)
     return true;
 }
 
-static bool decode_settings_v1(kilixstate_reader *reader, void *context)
+static bool decode_settings(kilixstate_reader *reader, void *context, bool extended)
 {
     pt_settings_decode_context *decoded = context;
     pt_settings candidate;
@@ -133,6 +136,8 @@ static bool decode_settings_v1(kilixstate_reader *reader, void *context)
         !kilixstate_read_u8(reader, &candidate.text_scale) ||
         !kilixstate_read_bool(reader, &candidate.reduced_motion) ||
         !kilixstate_read_bool(reader, &candidate.zoom_default) ||
+        (extended && (!kilixstate_read_u8(reader, &candidate.difficulty) ||
+                      !kilixstate_read_bool(reader, &candidate.schematic))) ||
         !kilixstate_reader_require_finished(reader) ||
         !settings_valid(&candidate))
         return false;
@@ -140,11 +145,21 @@ static bool decode_settings_v1(kilixstate_reader *reader, void *context)
     return true;
 }
 
+static bool decode_settings_v1(kilixstate_reader *reader, void *context)
+{
+    return decode_settings(reader, context, false);
+}
+
+static bool decode_settings_v2(kilixstate_reader *reader, void *context)
+{
+    return decode_settings(reader, context, true);
+}
+
 bool pt_save_load_settings(pt_settings *settings)
 {
     static const kilixstate_migration migrations[] = {
-        {PT_SETTINGS_VERSION, PT_SETTINGS_V1_BYTES, false,
-         decode_settings_v1}
+        {1u, PT_SETTINGS_V1_BYTES, false, decode_settings_v1},
+        {PT_SETTINGS_VERSION, PT_SETTINGS_V1_BYTES + 2u, false, decode_settings_v2}
     };
     kilixstate_store store;
     kilixstate_result load_result;
@@ -189,6 +204,8 @@ bool pt_save_store_settings(const pt_settings *settings)
         !kilixstate_write_u8(&writer, settings->text_scale) ||
         !kilixstate_write_bool(&writer, settings->reduced_motion) ||
         !kilixstate_write_bool(&writer, settings->zoom_default) ||
+        !kilixstate_write_u8(&writer, settings->difficulty) ||
+        !kilixstate_write_bool(&writer, settings->schematic) ||
         kilixstate_writer_result(&writer) != KILIXSTATE_CODEC_OK) {
         kilixstate_store_close(&store);
         return false;
@@ -220,6 +237,8 @@ static bool decode_records(kilixstate_reader *reader, void *context, size_t map_
             !kilixstate_read_u32(reader, &candidate.runs[map][campaign]) ||
             !kilixstate_read_bool(reader, &cleared))
             return false;
+        if (map_count == PT_MAP_COUNT &&
+            !kilixstate_read_u32(reader, &candidate.endless_best[map][campaign])) return false;
         candidate.cleared[map][campaign] = cleared ? 1u : 0u;
     }
     if (!kilixstate_reader_require_finished(reader)) return false;
@@ -235,6 +254,11 @@ static bool decode_records_v1(kilixstate_reader *reader, void *context)
 
 static bool decode_records_v2(kilixstate_reader *reader, void *context)
 {
+    return decode_records(reader, context, 2u);
+}
+
+static bool decode_records_v3(kilixstate_reader *reader, void *context)
+{
     return decode_records(reader, context, PT_MAP_COUNT);
 }
 
@@ -242,7 +266,8 @@ bool pt_save_load_records(pt_records *records)
 {
     static const kilixstate_migration migrations[] = {
         {1u, PT_RECORDS_V1_BYTES, false, decode_records_v1},
-        {PT_RECORDS_VERSION, PT_RECORDS_V2_BYTES, false, decode_records_v2}
+        {2u, PT_RECORDS_V2_BYTES, false, decode_records_v2},
+        {PT_RECORDS_VERSION, PT_RECORDS_V3_BYTES, false, decode_records_v3}
     };
     kilixstate_store store;
     kilixstate_result load_result;
@@ -294,7 +319,8 @@ bool pt_save_store_records(const pt_records *records)
                 &writer, records->best_unspent[map][campaign]) ||
             !kilixstate_write_u32(&writer, records->runs[map][campaign]) ||
             !kilixstate_write_bool(
-                &writer, records->cleared[map][campaign] != 0u)) {
+                &writer, records->cleared[map][campaign] != 0u) ||
+            !kilixstate_write_u32(&writer, records->endless_best[map][campaign])) {
             kilixstate_store_close(&store);
             return false;
         }
@@ -344,6 +370,11 @@ void pt_save_note_run(pt_records *records, const pt_game *game, bool cleared)
         return;
     campaign = game->campaign;
     map = game->board.map;
+    if (game->endless) {
+        if (game->cleared_waves > records->endless_best[map][campaign])
+            records->endless_best[map][campaign] = game->cleared_waves;
+        return;
+    }
     if (records->runs[map][campaign] != UINT32_MAX)
         ++records->runs[map][campaign];
     if (!cleared) return;

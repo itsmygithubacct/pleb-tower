@@ -54,6 +54,7 @@ static void spawn_hook_units(pt_game *game, const pt_hook_def *hook,
             child->integrity = INT32_MAX;
         else
             child->integrity = (int32_t)floorf(hook->value);
+        child->integrity_max = child->integrity;
     }
 }
 
@@ -108,7 +109,7 @@ static void fire_threshold_hook(pt_game *game, pt_unit *unit,
     double boundary;
 
     if (!threshold->active || unit->threshold_fired) return;
-    boundary = (double)def->integrity * (double)threshold->value;
+    boundary = (double)unit->integrity_max * (double)threshold->value;
     if ((double)previous_integrity > boundary &&
         (double)unit->integrity <= boundary) {
         unit->threshold_fired = 1u;

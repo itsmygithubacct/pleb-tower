@@ -7,7 +7,7 @@
 
 void pt_test_maps(void)
 {
-    PT_CHECK_EQ_INT(PT_MAP_COUNT, 2);
+    PT_CHECK_EQ_INT(PT_MAP_COUNT, 3);
     PT_CHECK(strcmp(pt_map(1u)->id, "rail-yard") == 0, "stable Rail Yard map id");
     PT_CHECK_EQ_INT(pt_map(1u)->pad_count, 20);
     PT_CHECK(pt_map_pad(1u, 21u) == NULL, "unused capacity is not a build pad");
@@ -31,7 +31,7 @@ void pt_test_maps(void)
                 }
             }
             PT_CHECK_EQ_INT(pads, pt_map(map)->pad_count);
-            PT_CHECK_EQ_INT(lane, map == 0u ? 51 : 61);
+            PT_CHECK_EQ_INT(lane, map == 0u ? 51 : map == 1u ? 61 : 68);
 
             /* Walk an actual enemy along every bend, including the reverse route. */
             pt_unit *unit = pt_units_spawn(&game.units, 0u,

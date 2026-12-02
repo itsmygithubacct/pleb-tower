@@ -90,8 +90,8 @@ def validate_structural(doc: dict) -> None:
         fail(1, "at least one map is required")
     # Slots are part of the versioned records format. New catalog entries need
     # a save migration as well as content, so reordering cannot erase scores.
-    if [m["id"] for m in maps] != ["maple-loop", "rail-yard"]:
-        fail(1, "map catalog order must be maple-loop, rail-yard for records v2")
+    if [m["id"] for m in maps] != ["maple-loop", "rail-yard", "silt-lock"]:
+        fail(1, "map catalog order must be maple-loop, rail-yard, silt-lock for records v3")
     for m in maps:
         if (m["columns"], m["rows"], m["cell_pixels"]) != (30, 15, 16):
             fail(5, "maps must use the 30 x 15, 16-pixel board")
@@ -304,10 +304,12 @@ def validate_units(campaign: dict) -> None:
         fail(18, f"{cid} has {len(attackers)} attacking unit types, want 1..3")
 
 
-def validate_waves(campaign: dict) -> None:
+def validate_waves(campaign: dict, district: bool = False) -> None:
     cid = campaign["id"]
     waves = campaign["waves"]
-    expected = EXPECTED_WAVES.get(cid)
+    expected = None if district else EXPECTED_WAVES.get(cid)
+    if not 1 <= len(waves) <= 32:
+        fail(19, "campaign needs 1..32 waves")
     if expected is not None and len(waves) != expected:
         fail(19, f"{cid} must have {expected} waves, found {len(waves)}")
     for position, w in enumerate(waves, start=1):
@@ -329,8 +331,8 @@ def validate_waves(campaign: dict) -> None:
                      f"integrity {integrity}")
 
     for w in waves:
-        if w.get("hp_scale") != 1.0:
-            fail(3, f"{cid} wave {w['index']} hp_scale must be 1.0")
+        if not 0.1 <= w.get("hp_scale", 0) <= 3.0:
+            fail(3, f"{cid} wave health multiplier outside 0.1..3")
         if not math.isfinite(w["interval"]) or w["interval"] <= 0:
             fail(19, f"{cid} wave {w['index']} needs a positive spawn interval")
         if not math.isfinite(w["build_seconds"]) or w["build_seconds"] < 0:
@@ -410,7 +412,7 @@ def validate(doc: dict) -> list[set[tuple[int, int]]]:
         validate_waves(campaign)
     for level in doc["maps"]:
         for campaign in map_campaigns(doc, level):
-            validate_waves(campaign)
+            validate_waves(campaign, district=True)
             if campaign["starting_currency"] < 0:
                 fail(1, "starting currency cannot be negative")
     validate_stable_ids(doc)
@@ -604,6 +606,7 @@ def emit(doc: dict, lanes: list[set[tuple[int, int]]]) -> str:
     add("    float         interval;")
     add("    uint16_t      group_count;")
     add("    uint16_t      total_units;")
+    add("    uint16_t      health_percent;")
     add("    uint32_t      first_appearance;   /* bitmask over unit indices */")
     add("    pt_wave_group groups[PT_MAX_WAVE_GROUPS];")
     add("} pt_wave_def;")
@@ -723,7 +726,7 @@ def emit(doc: dict, lanes: list[set[tuple[int, int]]]) -> str:
                     f".build_seconds = {float(w['build_seconds']):.6f}f, "
                     f".interval = {float(w['interval']):.6f}f, "
                     f".group_count = {len(w['groups'])}u, "
-                    f".total_units = {total}u, "
+                    f".total_units = {total}u, .health_percent = {round(w['hp_scale'] * 100)}u, "
                     f".first_appearance = 0x{mask:08x}u, "
                     f".groups = {{ {groups} }} }},")
             add("};")

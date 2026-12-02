@@ -197,6 +197,27 @@
         "cell_height": 240
       },
       "prompt_brief": "Scenery authored around the exact Rail Yard road. Long straights. An exposed bend. Guard your guns. Foundations are drawn at runtime at exact build coordinates."
+    },
+    {
+      "id": "silt-lock",
+      "path": "assets/graphics/bitmaps/levels/silt-lock.png",
+      "source": "assets/graphics/source/silt-lock-route.png",
+      "sha256": "4baeaa016b28b595f44dc402b5abdfddb19f511c521f7cdb7c0fbca89725295b",
+      "sha256_source": "63c62cae2e7fa514fc9333ec203bad3902d5da88f9d9bcd3572fcd77803ad6c2",
+      "layout_sha256": "53269d6ad6bf96dd067231d755b95b890a9df89f60fb473188949308debd170a",
+      "layout_reference": "assets/graphics/source/silt-lock-route.png",
+      "layout_source": "assets/graphics/source/silt-lock-layout.json",
+      "generator": "OpenAI imagegen canal scenery with project-authored causeway",
+      "alpha_required": false,
+      "grid": {
+        "columns": 1,
+        "rows": 1,
+        "width": 480,
+        "height": 240,
+        "cell_width": 480,
+        "cell_height": 240
+      },
+      "prompt_brief": "Scenery authored around the exact Silt Lock road. Guard the switchbacks between tidal gates. Foundations are drawn at runtime at exact build coordinates."
     }
   ]
 }

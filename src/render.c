@@ -298,7 +298,8 @@ void pt_render_frame(pt_renderer *renderer, const pt_game *game, double alpha)
     const kilix_asset_image *ground = &grounds[board->map < PT_MAP_COUNT ? board->map : 0u];
 
     ki_td_soft_clear(soft, COLOUR_BACKDROP);
-    if (kilix_asset_image_is_valid(ground)) {
+    bool illustrated = !pt_input_settings()->schematic && kilix_asset_image_is_valid(ground);
+    if (illustrated) {
         ki_td_rgba8 image = ki_td_rgba8_make(ground->pixels, 480, 240);
         ki_td_soft_rgba_px(soft, 0, 0, &image, 1.0f);
     }
@@ -309,7 +310,7 @@ void pt_render_frame(pt_renderer *renderer, const pt_game *game, double alpha)
             if (board->lane[cell]) {
                 /* The backdrop's road is authored against this exact lane.
                  * Keep its asphalt, markings and curbs visible. */
-                if (!kilix_asset_image_is_valid(ground))
+                if (!illustrated)
                     draw_cell(soft, x, y, COLOUR_LANE, 1.0f);
                 /* Chevrons show which end to defend in either campaign. */
                 if (board->distance[cell] % 3u == 1u) {
@@ -333,7 +334,7 @@ void pt_render_frame(pt_renderer *renderer, const pt_game *game, double alpha)
                 bool hovered = game->cursor.pad == pad;
                 draw_cell(soft, x, y,
                           hovered ? COLOUR_PAD_HOVER : COLOUR_PAD,
-                          kilix_asset_image_is_valid(ground) ?
+                          illustrated ?
                               (hovered ? 0.55f : 0.14f) : 1.0f);
                 outline(soft, (float)(x * PT_CELL_PIXELS + 1),
                     (float)(y * PT_CELL_PIXELS + 1), 13.0f,
@@ -436,7 +437,7 @@ void pt_render_frame(pt_renderer *renderer, const pt_game *game, double alpha)
         if (def) {
             health_bar(soft, cx - (float)size / 2.0f,
                 cy - (float)size / 2.0f - 3.0f, size,
-                unit->integrity, def->integrity, 0xeb8b67u);
+                unit->integrity, unit->integrity_max, 0xeb8b67u);
             if (unit->shield > 0)
                 health_bar(soft, cx - (float)size / 2.0f,
                     cy - (float)size / 2.0f - 5.0f, size,

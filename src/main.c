@@ -200,6 +200,7 @@ int main(int argc, char **argv)
     uint8_t map = 0u;
     const char *simulation_file = NULL;
     bool direct_campaign = false;
+    bool endless = false;
 
     if (argc == 2 && strcmp(argv[1], "--selftest") == 0) return selftest();
     if (argc == 3 && strcmp(argv[1], "--render-test") == 0)
@@ -209,6 +210,9 @@ int main(int argc, char **argv)
     for (int i = 1; i < argc; ++i) {
         if (strcmp(argv[i], "--mute") == 0) {
             pt_audio_set_muted(true);
+        } else if (strcmp(argv[i], "--endless") == 0) {
+            endless = true;
+            direct_campaign = true;
         } else if (strcmp(argv[i], "--map") == 0 && i + 1 < argc) {
             const char *id = argv[++i];
             bool found = false;
@@ -261,6 +265,8 @@ int main(int argc, char **argv)
     pt_audio_init();
     pt_game_init_map(&app.game, map, campaign, 0x504C4542u);
     pt_input_reset(&app.input);
+    app.game.endless = endless;
+    app.game.units.health_percent = pt_difficulty_health(pt_input_settings()->difficulty);
     kittyin_gamepads_init(&app.gamepads);
     if (!direct_campaign) pt_game_set_phase(&app.game, PT_PHASE_TITLE);
     pt_audio_sync(&app.game);

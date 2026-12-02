@@ -56,6 +56,7 @@ typedef struct pt_ui_runtime {
     kilix_ui_focus pause_focus;
     kilix_ui_focus map_focus;
     uint8_t selected_campaign;
+    bool endless;
     pt_settings settings;
     pt_records records;
     int32_t pointer_x;
@@ -105,6 +106,8 @@ uint8_t pt_input_selected_map(void) { return (uint8_t)ui.map_focus.selected; }
 uint8_t pt_input_selected_campaign(void) { return ui.selected_campaign; }
 const pt_records *pt_input_records(void) { return &ui.records; }
 uint16_t pt_input_intel_kind(void) { return ui.intel_kind; }
+const pt_settings *pt_input_settings(void) { return &ui.settings; }
+bool pt_input_endless(void) { return ui.endless; }
 bool pt_input_reduced_motion(void) { return ui.settings.reduced_motion; }
 
 unsigned int pt_input_text_scale(void)
@@ -485,6 +488,8 @@ static void apply_pointer_to_controls(pt_game *game, pt_input_state *input)
             size_t map = (size_t)((x - 8) / PT_MAP_TAB_WIDTH);
             if (map < PT_MAP_COUNT && (x - 8) % PT_MAP_TAB_WIDTH < PT_MAP_TAB_WIDTH - 8)
                 ui.map_focus.selected = map;
+        } else if (y >= 282 && y < 302) {
+            input->cycle_mode = true;
         } else if (y >= PT_MAP_DEPLOY_Y && y < PT_MAP_DEPLOY_Y + 24) {
             if (x >= 16 && x < 320) input->confirm = true;
             else if (x >= 336 && x < 464) input->cancel = true;
@@ -794,6 +799,7 @@ static void apply_campaign_select(pt_game *game, pt_input_state *input)
 static void apply_map_select(pt_game *game, pt_input_state *input)
 {
     kilix_ui_action action = focus_action(input);
+    if (input->cycle_mode) ui.endless = !ui.endless;
     if (action != KILIX_UI_ACTION_NONE)
         (void)kilix_ui_focus_apply(&ui.map_focus, action, NULL);
     if (input->cancel) {
@@ -803,6 +809,8 @@ static void apply_map_select(pt_game *game, pt_input_state *input)
     } else if (input->confirm && ui.map_focus.selected < PT_MAP_COUNT) {
         uint64_t seed = game->rng;
         pt_game_init_map(game, (uint8_t)ui.map_focus.selected, ui.selected_campaign, seed);
+        game->endless = ui.endless;
+        game->units.health_percent = pt_difficulty_health(ui.settings.difficulty);
         center_zoom(game);
         ui.panel = PT_UI_PANEL_NONE;
         game->outcome_recorded = false;
@@ -840,11 +848,27 @@ static void apply_play(pt_game *game, pt_input_state *input)
 
 static void apply_pause(pt_game *game, pt_input_state *input)
 {
-    bool enabled[PT_PAUSE_MENU_COUNT] = {true, true, true, true};
+    bool enabled[PT_PAUSE_MENU_COUNT] = {true, true, true, true, true, true, true, true};
     kilix_ui_action action = focus_action(input);
     if (action != KILIX_UI_ACTION_NONE)
         (void)kilix_ui_focus_apply(&ui.pause_focus, action, enabled);
     if (!input->pause && !input->cancel && !input->confirm) return;
+    if (input->confirm && ui.pause_focus.selected >= 4u) {
+        switch (ui.pause_focus.selected) {
+        case 4u: {
+            float volume = ui.settings.gain_sfx + 0.25f;
+            if (volume > 1.0f) volume = 0.0f;
+            ui.settings.gain_music = ui.settings.gain_ui = ui.settings.gain_sfx = volume;
+            pt_audio_apply_settings(&ui.settings);
+            break;
+        }
+        case 5u: ui.settings.difficulty = (uint8_t)((ui.settings.difficulty + 1u) % 3u); break;
+        case 6u: ui.settings.schematic = !ui.settings.schematic; break;
+        case 7u: ui.settings.reduced_motion = !ui.settings.reduced_motion; break;
+        }
+        (void)pt_save_store_settings(&ui.settings);
+        return;
+    }
     if (input->confirm && ui.pause_focus.selected == 3u) {
         input->quit = true;
         return;
@@ -852,7 +876,10 @@ static void apply_pause(pt_game *game, pt_input_state *input)
     if (input->confirm && ui.pause_focus.selected == 1u) {
         uint8_t campaign = game->campaign;
         uint64_t seed = game->rng;
+        bool endless = game->endless;
         pt_game_init_map(game, game->board.map, campaign, seed);
+        game->endless = endless;
+        game->units.health_percent = pt_difficulty_health(ui.settings.difficulty);
         center_zoom(game);
         ui.panel = PT_UI_PANEL_NONE;
         game->outcome_recorded = false;

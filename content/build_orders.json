@@ -836,6 +836,484 @@
           }
         ]
       }
+    },
+    "silt-lock": {
+      "holdout": {
+        "optimal": [
+          {
+            "wave": 1,
+            "pad": 12,
+            "fixture": "rail-spike",
+            "tier": 0
+          },
+          {
+            "wave": 1,
+            "pad": 10,
+            "fixture": "rail-spike",
+            "tier": 0
+          },
+          {
+            "wave": 1,
+            "pad": 9,
+            "fixture": "rail-spike",
+            "tier": 0
+          },
+          {
+            "wave": 2,
+            "pad": 12,
+            "fixture": "rail-spike",
+            "tier": 1
+          },
+          {
+            "wave": 2,
+            "pad": 10,
+            "fixture": "rail-spike",
+            "tier": 1
+          },
+          {
+            "wave": 2,
+            "pad": 6,
+            "fixture": "rail-spike",
+            "tier": 1
+          },
+          {
+            "wave": 2,
+            "pad": 7,
+            "fixture": "rail-spike",
+            "tier": 0
+          },
+          {
+            "wave": 2,
+            "pad": 4,
+            "fixture": "rail-spike",
+            "tier": 1
+          },
+          {
+            "wave": 3,
+            "pad": 16,
+            "fixture": "thermite-charge",
+            "tier": 0
+          },
+          {
+            "wave": 4,
+            "pad": 3,
+            "fixture": "jammer-mast",
+            "tier": 0
+          },
+          {
+            "wave": 4,
+            "pad": 6,
+            "fixture": "rail-spike",
+            "tier": 2
+          },
+          {
+            "wave": 4,
+            "pad": 20,
+            "fixture": "block-workshop",
+            "tier": 0
+          },
+          {
+            "wave": 4,
+            "pad": 7,
+            "fixture": "rail-spike",
+            "tier": 1
+          },
+          {
+            "wave": 5,
+            "pad": 11,
+            "fixture": "block-workshop",
+            "tier": 0
+          },
+          {
+            "wave": 5,
+            "pad": 5,
+            "fixture": "floodlight-array",
+            "tier": 0
+          },
+          {
+            "wave": 5,
+            "pad": 3,
+            "fixture": "jammer-mast",
+            "tier": 1
+          },
+          {
+            "wave": 6,
+            "pad": 5,
+            "fixture": "floodlight-array",
+            "tier": 2
+          },
+          {
+            "wave": 6,
+            "pad": 20,
+            "fixture": "block-workshop",
+            "tier": 1
+          },
+          {
+            "wave": 6,
+            "pad": 12,
+            "fixture": "rail-spike",
+            "tier": 2
+          },
+          {
+            "wave": 6,
+            "pad": 11,
+            "fixture": "block-workshop",
+            "tier": 1
+          },
+          {
+            "wave": 6,
+            "pad": 16,
+            "fixture": "thermite-charge",
+            "tier": 1
+          },
+          {
+            "wave": 6,
+            "pad": 10,
+            "fixture": "rail-spike",
+            "tier": 2
+          },
+          {
+            "wave": 7,
+            "pad": 9,
+            "fixture": "rail-spike",
+            "tier": 2
+          },
+          {
+            "wave": 7,
+            "pad": 7,
+            "fixture": "rail-spike",
+            "tier": 2
+          },
+          {
+            "wave": 7,
+            "pad": 14,
+            "fixture": "rail-spike",
+            "tier": 1
+          },
+          {
+            "wave": 8,
+            "pad": 3,
+            "fixture": "jammer-mast",
+            "tier": 2
+          },
+          {
+            "wave": 8,
+            "pad": 20,
+            "fixture": "block-workshop",
+            "tier": 2
+          },
+          {
+            "wave": 8,
+            "pad": 1,
+            "fixture": "rail-spike",
+            "tier": 2
+          },
+          {
+            "wave": 8,
+            "pad": 5,
+            "fixture": "floodlight-array",
+            "tier": 2
+          },
+          {
+            "wave": 8,
+            "pad": 20,
+            "fixture": "block-workshop",
+            "tier": 2
+          },
+          {
+            "wave": 8,
+            "pad": 6,
+            "fixture": "rail-spike",
+            "tier": 2
+          },
+          {
+            "wave": 8,
+            "pad": 7,
+            "fixture": "rail-spike",
+            "tier": 2
+          },
+          {
+            "wave": 9,
+            "pad": 8,
+            "fixture": "rail-spike",
+            "tier": 2
+          },
+          {
+            "wave": 9,
+            "pad": 17,
+            "fixture": "rail-spike",
+            "tier": 2
+          },
+          {
+            "wave": 9,
+            "pad": 11,
+            "fixture": "block-workshop",
+            "tier": 2
+          },
+          {
+            "wave": 9,
+            "pad": 4,
+            "fixture": "rail-spike",
+            "tier": 2
+          },
+          {
+            "wave": 9,
+            "pad": 14,
+            "fixture": "rail-spike",
+            "tier": 2
+          },
+          {
+            "wave": 10,
+            "pad": 13,
+            "fixture": "rail-spike",
+            "tier": 2
+          },
+          {
+            "wave": 10,
+            "pad": 15,
+            "fixture": "rail-spike",
+            "tier": 2
+          },
+          {
+            "wave": 10,
+            "pad": 18,
+            "fixture": "rail-spike",
+            "tier": 2
+          }
+        ]
+      },
+      "cordon": {
+        "optimal": [
+          {
+            "wave": 1,
+            "pad": 12,
+            "fixture": "interdiction-turret",
+            "tier": 1
+          },
+          {
+            "wave": 1,
+            "pad": 10,
+            "fixture": "interdiction-turret",
+            "tier": 1
+          },
+          {
+            "wave": 1,
+            "pad": 9,
+            "fixture": "interdiction-turret",
+            "tier": 0
+          },
+          {
+            "wave": 1,
+            "pad": 9,
+            "fixture": "interdiction-turret",
+            "tier": 1
+          },
+          {
+            "wave": 2,
+            "pad": 11,
+            "fixture": "sector-node",
+            "tier": 0
+          },
+          {
+            "wave": 3,
+            "pad": 4,
+            "fixture": "aerial-interceptor",
+            "tier": 1
+          },
+          {
+            "wave": 3,
+            "pad": 9,
+            "fixture": "interdiction-turret",
+            "tier": 2
+          },
+          {
+            "wave": 3,
+            "pad": 16,
+            "fixture": "suppression-mortar",
+            "tier": 0
+          },
+          {
+            "wave": 4,
+            "pad": 11,
+            "fixture": "sector-node",
+            "tier": 1
+          },
+          {
+            "wave": 4,
+            "pad": 16,
+            "fixture": "suppression-mortar",
+            "tier": 1
+          },
+          {
+            "wave": 5,
+            "pad": 9,
+            "fixture": "interdiction-turret",
+            "action": "repair"
+          },
+          {
+            "wave": 5,
+            "pad": 12,
+            "fixture": "interdiction-turret",
+            "tier": 2
+          },
+          {
+            "wave": 5,
+            "pad": 10,
+            "fixture": "interdiction-turret",
+            "tier": 2
+          },
+          {
+            "wave": 5,
+            "pad": 13,
+            "fixture": "interdiction-turret",
+            "tier": 1
+          },
+          {
+            "wave": 6,
+            "pad": 10,
+            "fixture": "interdiction-turret",
+            "tier": 2
+          },
+          {
+            "wave": 6,
+            "pad": 4,
+            "fixture": "aerial-interceptor",
+            "tier": 2
+          },
+          {
+            "wave": 6,
+            "pad": 16,
+            "fixture": "suppression-mortar",
+            "tier": 1
+          },
+          {
+            "wave": 6,
+            "pad": 11,
+            "fixture": "sector-node",
+            "tier": 2
+          },
+          {
+            "wave": 6,
+            "pad": 9,
+            "fixture": "interdiction-turret",
+            "action": "repair"
+          },
+          {
+            "wave": 6,
+            "pad": 19,
+            "fixture": "optical-sweep",
+            "tier": 2
+          },
+          {
+            "wave": 6,
+            "pad": 9,
+            "fixture": "interdiction-turret",
+            "tier": 2
+          },
+          {
+            "wave": 6,
+            "pad": 12,
+            "fixture": "interdiction-turret",
+            "tier": 2
+          },
+          {
+            "wave": 7,
+            "pad": 6,
+            "fixture": "interdiction-turret",
+            "tier": 2
+          },
+          {
+            "wave": 7,
+            "pad": 20,
+            "fixture": "sector-node",
+            "tier": 0
+          },
+          {
+            "wave": 7,
+            "pad": 13,
+            "fixture": "interdiction-turret",
+            "tier": 2
+          },
+          {
+            "wave": 8,
+            "pad": 9,
+            "fixture": "interdiction-turret",
+            "action": "repair"
+          },
+          {
+            "wave": 8,
+            "pad": 9,
+            "fixture": "interdiction-turret",
+            "tier": 2
+          },
+          {
+            "wave": 8,
+            "pad": 10,
+            "fixture": "interdiction-turret",
+            "tier": 2
+          },
+          {
+            "wave": 8,
+            "pad": 16,
+            "fixture": "suppression-mortar",
+            "tier": 1
+          },
+          {
+            "wave": 8,
+            "pad": 20,
+            "fixture": "sector-node",
+            "tier": 1
+          },
+          {
+            "wave": 8,
+            "pad": 5,
+            "fixture": "interdiction-turret",
+            "tier": 2
+          },
+          {
+            "wave": 8,
+            "pad": 11,
+            "fixture": "sector-node",
+            "tier": 2
+          },
+          {
+            "wave": 9,
+            "pad": 20,
+            "fixture": "sector-node",
+            "tier": 2
+          },
+          {
+            "wave": 9,
+            "pad": 6,
+            "fixture": "interdiction-turret",
+            "tier": 2
+          },
+          {
+            "wave": 9,
+            "pad": 7,
+            "fixture": "interdiction-turret",
+            "tier": 2
+          },
+          {
+            "wave": 9,
+            "pad": 3,
+            "fixture": "interdiction-turret",
+            "tier": 2
+          },
+          {
+            "wave": 9,
+            "pad": 10,
+            "fixture": "interdiction-turret",
+            "tier": 2
+          },
+          {
+            "wave": 9,
+            "pad": 12,
+            "fixture": "interdiction-turret",
+            "tier": 2
+          }
+        ]
+      }
     }
   }
 }

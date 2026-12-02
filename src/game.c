@@ -23,6 +23,12 @@ double pt_rand_unit(pt_game *game)
     return (double)pt_rand(game) / 4294967296.0;
 }
 
+unsigned pt_difficulty_health(uint8_t difficulty)
+{
+    const unsigned percent[] = {100u, 130u, 75u};
+    return difficulty < 3u ? percent[difficulty] : 100u;
+}
+
 void pt_game_set_phase(pt_game *game, pt_phase phase)
 {
     if (!game || phase >= PT_PHASE_COUNT) return;
@@ -96,6 +102,14 @@ static void advance_wave(pt_game *game)
     if (!game->headless) pt_audio_cue(PT_CUE_STATE_WAVE_CLEARED);
     pt_economy_award(game, pt_economy_wave_stipend(
                          (uint16_t)(game->wave.index + 1u)));
+    if (game->cleared_waves < UINT32_MAX) ++game->cleared_waves;
+    if (game->endless && game->wave.index + 1u >= def->wave_count) {
+        /* Replay the final four formations, with a boss at each high tide. */
+        game->wave.index = (uint16_t)(def->wave_count - 4u);
+        if (game->units.health_percent < 10000u) game->units.health_percent += 40u;
+        begin_build_phase(game);
+        return;
+    }
     if (game->wave.index + 1u >= def->wave_count) {
         pt_game_set_phase(game, PT_PHASE_VICTORY);
         return;

@@ -902,6 +902,587 @@
       },
       "runtime_foundations": true,
       "backdrop_master": "rail-yard-scenery.png"
+    },
+    {
+      "id": "silt-lock",
+      "name": "Silt Lock",
+      "description": "Guard the switchbacks between tidal gates.",
+      "columns": 30,
+      "rows": 15,
+      "cell_pixels": 16,
+      "backdrop": "assets/graphics/bitmaps/levels/silt-lock.png",
+      "endpoints": {
+        "relay": {
+          "x": 1,
+          "y": 4
+        },
+        "block": {
+          "x": 28,
+          "y": 10
+        }
+      },
+      "lane": [
+        {
+          "from": {
+            "x": 1,
+            "y": 4
+          },
+          "to": {
+            "x": 5,
+            "y": 4
+          }
+        },
+        {
+          "from": {
+            "x": 5,
+            "y": 4
+          },
+          "to": {
+            "x": 5,
+            "y": 2
+          }
+        },
+        {
+          "from": {
+            "x": 5,
+            "y": 2
+          },
+          "to": {
+            "x": 24,
+            "y": 2
+          }
+        },
+        {
+          "from": {
+            "x": 24,
+            "y": 2
+          },
+          "to": {
+            "x": 24,
+            "y": 7
+          }
+        },
+        {
+          "from": {
+            "x": 24,
+            "y": 7
+          },
+          "to": {
+            "x": 12,
+            "y": 7
+          }
+        },
+        {
+          "from": {
+            "x": 12,
+            "y": 7
+          },
+          "to": {
+            "x": 12,
+            "y": 11
+          }
+        },
+        {
+          "from": {
+            "x": 12,
+            "y": 11
+          },
+          "to": {
+            "x": 20,
+            "y": 11
+          }
+        },
+        {
+          "from": {
+            "x": 20,
+            "y": 11
+          },
+          "to": {
+            "x": 20,
+            "y": 13
+          }
+        },
+        {
+          "from": {
+            "x": 20,
+            "y": 13
+          },
+          "to": {
+            "x": 28,
+            "y": 13
+          }
+        },
+        {
+          "from": {
+            "x": 28,
+            "y": 13
+          },
+          "to": {
+            "x": 28,
+            "y": 10
+          }
+        }
+      ],
+      "pads": [
+        {
+          "id": 1,
+          "x": 3,
+          "y": 3,
+          "tags": []
+        },
+        {
+          "id": 2,
+          "x": 7,
+          "y": 4,
+          "tags": []
+        },
+        {
+          "id": 3,
+          "x": 11,
+          "y": 4,
+          "tags": []
+        },
+        {
+          "id": 4,
+          "x": 15,
+          "y": 4,
+          "tags": []
+        },
+        {
+          "id": 5,
+          "x": 19,
+          "y": 4,
+          "tags": []
+        },
+        {
+          "id": 6,
+          "x": 22,
+          "y": 4,
+          "tags": []
+        },
+        {
+          "id": 7,
+          "x": 22,
+          "y": 6,
+          "tags": []
+        },
+        {
+          "id": 8,
+          "x": 26,
+          "y": 7,
+          "tags": []
+        },
+        {
+          "id": 9,
+          "x": 22,
+          "y": 9,
+          "tags": []
+        },
+        {
+          "id": 10,
+          "x": 19,
+          "y": 9,
+          "tags": []
+        },
+        {
+          "id": 11,
+          "x": 16,
+          "y": 9,
+          "tags": []
+        },
+        {
+          "id": 12,
+          "x": 14,
+          "y": 9,
+          "tags": []
+        },
+        {
+          "id": 13,
+          "x": 10,
+          "y": 9,
+          "tags": []
+        },
+        {
+          "id": 14,
+          "x": 10,
+          "y": 12,
+          "tags": []
+        },
+        {
+          "id": 15,
+          "x": 14,
+          "y": 13,
+          "tags": []
+        },
+        {
+          "id": 16,
+          "x": 18,
+          "y": 12,
+          "tags": []
+        },
+        {
+          "id": 17,
+          "x": 22,
+          "y": 12,
+          "tags": []
+        },
+        {
+          "id": 18,
+          "x": 26,
+          "y": 12,
+          "tags": []
+        },
+        {
+          "id": 19,
+          "x": 26,
+          "y": 9,
+          "tags": []
+        },
+        {
+          "id": 20,
+          "x": 21,
+          "y": 5,
+          "tags": []
+        }
+      ],
+      "campaigns": {
+        "holdout": {
+          "waves": [
+            {
+              "index": 1,
+              "build_seconds": 16,
+              "interval": 1.76,
+              "hp_scale": 1.0,
+              "groups": [
+                {
+                  "type": "walker",
+                  "count": 8
+                }
+              ]
+            },
+            {
+              "index": 2,
+              "build_seconds": 16,
+              "interval": 1.21,
+              "hp_scale": 1.0,
+              "groups": [
+                {
+                  "type": "walker",
+                  "count": 14
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "build_seconds": 16,
+              "interval": 1.1,
+              "hp_scale": 1.0,
+              "groups": [
+                {
+                  "type": "walker",
+                  "count": 10
+                },
+                {
+                  "type": "shielded",
+                  "count": 3
+                }
+              ]
+            },
+            {
+              "index": 4,
+              "build_seconds": 16,
+              "interval": 0.99,
+              "hp_scale": 1.0,
+              "groups": [
+                {
+                  "type": "splitter",
+                  "count": 4
+                },
+                {
+                  "type": "walker",
+                  "count": 7
+                }
+              ]
+            },
+            {
+              "index": 5,
+              "build_seconds": 16,
+              "interval": 0.88,
+              "hp_scale": 1.0,
+              "groups": [
+                {
+                  "type": "breacher",
+                  "count": 3
+                },
+                {
+                  "type": "walker",
+                  "count": 8
+                }
+              ]
+            },
+            {
+              "index": 6,
+              "build_seconds": 16,
+              "interval": 0.88,
+              "hp_scale": 1.0,
+              "groups": [
+                {
+                  "type": "suppressor",
+                  "count": 2
+                },
+                {
+                  "type": "walker",
+                  "count": 9
+                }
+              ]
+            },
+            {
+              "index": 7,
+              "build_seconds": 16,
+              "interval": 0.77,
+              "hp_scale": 1.0,
+              "groups": [
+                {
+                  "type": "breacher",
+                  "count": 3
+                },
+                {
+                  "type": "splitter",
+                  "count": 5
+                }
+              ]
+            },
+            {
+              "index": 8,
+              "build_seconds": 16,
+              "interval": 0.77,
+              "hp_scale": 1.0,
+              "groups": [
+                {
+                  "type": "suppressor",
+                  "count": 4
+                },
+                {
+                  "type": "breacher",
+                  "count": 3
+                },
+                {
+                  "type": "scout",
+                  "count": 4
+                }
+              ]
+            },
+            {
+              "index": 9,
+              "build_seconds": 16,
+              "interval": 0.77,
+              "hp_scale": 1.0,
+              "groups": [
+                {
+                  "type": "siege",
+                  "count": 1
+                },
+                {
+                  "type": "splitter",
+                  "count": 7
+                },
+                {
+                  "type": "scout",
+                  "count": 5
+                }
+              ]
+            },
+            {
+              "index": 10,
+              "build_seconds": 16,
+              "interval": 1.25,
+              "hp_scale": 0.3,
+              "groups": [
+                {
+                  "type": "controller",
+                  "count": 2
+                },
+                {
+                  "type": "shielded",
+                  "count": 7
+                },
+                {
+                  "type": "repair",
+                  "count": 3
+                },
+                {
+                  "type": "scout",
+                  "count": 4
+                }
+              ]
+            }
+          ],
+          "starting_currency": 900
+        },
+        "cordon": {
+          "waves": [
+            {
+              "index": 1,
+              "build_seconds": 16,
+              "interval": 1.1,
+              "hp_scale": 1.0,
+              "groups": [
+                {
+                  "type": "resident",
+                  "count": 8
+                }
+              ]
+            },
+            {
+              "index": 2,
+              "build_seconds": 16,
+              "interval": 1.1,
+              "hp_scale": 1.0,
+              "groups": [
+                {
+                  "type": "resident",
+                  "count": 10
+                },
+                {
+                  "type": "shield-line",
+                  "count": 3
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "build_seconds": 16,
+              "interval": 0.99,
+              "hp_scale": 1.0,
+              "groups": [
+                {
+                  "type": "scatter-group",
+                  "count": 6
+                },
+                {
+                  "type": "resident",
+                  "count": 10
+                }
+              ]
+            },
+            {
+              "index": 4,
+              "build_seconds": 16,
+              "interval": 0.88,
+              "hp_scale": 1.0,
+              "groups": [
+                {
+                  "type": "barricade-crew",
+                  "count": 3
+                },
+                {
+                  "type": "shield-line",
+                  "count": 5
+                }
+              ]
+            },
+            {
+              "index": 5,
+              "build_seconds": 16,
+              "interval": 0.88,
+              "hp_scale": 1.0,
+              "groups": [
+                {
+                  "type": "convoy",
+                  "count": 1
+                },
+                {
+                  "type": "scatter-group",
+                  "count": 5
+                }
+              ]
+            },
+            {
+              "index": 6,
+              "build_seconds": 16,
+              "interval": 0.77,
+              "hp_scale": 1.0,
+              "groups": [
+                {
+                  "type": "barricade-crew",
+                  "count": 3
+                },
+                {
+                  "type": "shouter",
+                  "count": 5
+                }
+              ]
+            },
+            {
+              "index": 7,
+              "build_seconds": 16,
+              "interval": 0.77,
+              "hp_scale": 1.0,
+              "groups": [
+                {
+                  "type": "medic",
+                  "count": 3
+                },
+                {
+                  "type": "barricade-crew",
+                  "count": 4
+                },
+                {
+                  "type": "shouter",
+                  "count": 5
+                }
+              ]
+            },
+            {
+              "index": 8,
+              "build_seconds": 16,
+              "interval": 0.77,
+              "hp_scale": 1.0,
+              "groups": [
+                {
+                  "type": "medic",
+                  "count": 3
+                },
+                {
+                  "type": "barricade-crew",
+                  "count": 4
+                },
+                {
+                  "type": "shouter",
+                  "count": 5
+                }
+              ]
+            },
+            {
+              "index": 9,
+              "build_seconds": 16,
+              "interval": 1.25,
+              "hp_scale": 0.48,
+              "groups": [
+                {
+                  "type": "assembly",
+                  "count": 2
+                },
+                {
+                  "type": "shield-line",
+                  "count": 8
+                },
+                {
+                  "type": "medic",
+                  "count": 3
+                },
+                {
+                  "type": "camera-drone",
+                  "count": 5
+                }
+              ]
+            }
+          ],
+          "starting_currency": 900
+        }
+      },
+      "runtime_foundations": true,
+      "backdrop_master": "silt-lock-route.png"
     }
   ],
   "economy": {
