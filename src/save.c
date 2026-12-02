@@ -15,12 +15,13 @@
 
 #define PT_SAVE_APP_ID "pleb-tower"
 #define PT_RECORDS_FILENAME "records.state"
-#define PT_RECORDS_VERSION UINT32_C(3)
+#define PT_RECORDS_VERSION UINT32_C(4)
 #define PT_RECORDS_MAX_PAYLOAD 256u
 #define PT_RECORDS_V1_BYTES \
     (4u + (size_t)PT_CAMPAIGN_COUNT * (2u + 4u + 4u + 4u + 1u))
 #define PT_RECORDS_V2_BYTES (4u + 2u * PT_CAMPAIGN_COUNT * 15u)
-#define PT_RECORDS_V3_BYTES \
+#define PT_RECORDS_V3_BYTES (4u + 3u * PT_CAMPAIGN_COUNT * 19u)
+#define PT_RECORDS_V4_BYTES \
     (4u + (size_t)PT_MAP_COUNT * PT_CAMPAIGN_COUNT * 19u)
 #define PT_SETTINGS_FILENAME "settings.state"
 #define PT_SETTINGS_VERSION UINT32_C(2)
@@ -216,7 +217,7 @@ bool pt_save_store_settings(const pt_settings *settings)
     return save_result == KILIXSTATE_OK;
 }
 
-static bool decode_records(kilixstate_reader *reader, void *context, size_t map_count)
+static bool decode_records(kilixstate_reader *reader, void *context, size_t map_count, bool endless)
 {
     pt_records_decode_context *decoded = context;
     pt_records candidate;
@@ -237,7 +238,7 @@ static bool decode_records(kilixstate_reader *reader, void *context, size_t map_
             !kilixstate_read_u32(reader, &candidate.runs[map][campaign]) ||
             !kilixstate_read_bool(reader, &cleared))
             return false;
-        if (map_count == PT_MAP_COUNT &&
+        if (endless &&
             !kilixstate_read_u32(reader, &candidate.endless_best[map][campaign])) return false;
         candidate.cleared[map][campaign] = cleared ? 1u : 0u;
     }
@@ -249,17 +250,22 @@ static bool decode_records(kilixstate_reader *reader, void *context, size_t map_
 /* Version 1 had only Maple Loop. Its records keep slot zero on migration. */
 static bool decode_records_v1(kilixstate_reader *reader, void *context)
 {
-    return decode_records(reader, context, 1u);
+    return decode_records(reader, context, 1u, false);
 }
 
 static bool decode_records_v2(kilixstate_reader *reader, void *context)
 {
-    return decode_records(reader, context, 2u);
+    return decode_records(reader, context, 2u, false);
 }
 
 static bool decode_records_v3(kilixstate_reader *reader, void *context)
 {
-    return decode_records(reader, context, PT_MAP_COUNT);
+    return decode_records(reader, context, 3u, true);
+}
+
+static bool decode_records_v4(kilixstate_reader *reader, void *context)
+{
+    return decode_records(reader, context, PT_MAP_COUNT, true);
 }
 
 bool pt_save_load_records(pt_records *records)
@@ -267,7 +273,8 @@ bool pt_save_load_records(pt_records *records)
     static const kilixstate_migration migrations[] = {
         {1u, PT_RECORDS_V1_BYTES, false, decode_records_v1},
         {2u, PT_RECORDS_V2_BYTES, false, decode_records_v2},
-        {PT_RECORDS_VERSION, PT_RECORDS_V3_BYTES, false, decode_records_v3}
+        {3u, PT_RECORDS_V3_BYTES, false, decode_records_v3},
+        {PT_RECORDS_VERSION, PT_RECORDS_V4_BYTES, false, decode_records_v4}
     };
     kilixstate_store store;
     kilixstate_result load_result;

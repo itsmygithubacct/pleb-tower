@@ -194,7 +194,7 @@ static int render_test(const char *path)
 static int usage(const char *program)
 {
     fprintf(stderr,
-            "usage: %s [--campaign N] [--map ID] [--mute]\n"
+            "usage: %s [--campaign N] [--map ID] [--endless] [--mute]\n"
             "       %s [--map ID] --simulate N FILE\n"
             "       %s --selftest | --render-test FILE | --audio-test FILE\n",
             program,

@@ -871,7 +871,7 @@ static void test_map_selection_controls(void)
     tap_key(&game, &input, KITTYKB_KEY_ENTER);
     tap_key(&game, &input, KITTYKB_KEY_ENTER);
     PT_CHECK_EQ_INT(game.phase, PT_PHASE_MAP_SELECT);
-    pointer_event(&game, &input, 300, PT_MAP_TABS_Y + 8, true);
+    pointer_event(&game, &input, 8 + PT_MAP_TAB_WIDTH + 16, PT_MAP_TABS_Y + 8, true);
     PT_CHECK_EQ_INT(pt_input_selected_map(), 1);
     PT_CHECK_EQ_INT(game.board.map, 0); /* preview does not mutate the current run */
     pointer_event(&game, &input, 200, 240, true);

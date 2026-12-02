@@ -193,7 +193,7 @@ def main():
             terminal.logical_click(20, 82, changed=True)
             map_selection = terminal.save("map-selection")
             assert map_selection != selection, "campaign click did not open map selection"
-            terminal.logical_click(300, 44, changed=True)
+            terminal.logical_click(176, 44, changed=True)
             rail_selection = terminal.save("rail-selection")
             assert rail_selection != map_selection, "Rail Yard tab did not select map"
             terminal.logical_click(20, 44, changed=True)

@@ -90,8 +90,8 @@ def validate_structural(doc: dict) -> None:
         fail(1, "at least one map is required")
     # Slots are part of the versioned records format. New catalog entries need
     # a save migration as well as content, so reordering cannot erase scores.
-    if [m["id"] for m in maps] != ["maple-loop", "rail-yard", "silt-lock"]:
-        fail(1, "map catalog order must be maple-loop, rail-yard, silt-lock for records v3")
+    if [m["id"] for m in maps] != ["maple-loop", "rail-yard", "silt-lock", "salt-steps"]:
+        fail(1, "map catalog order must be maple-loop, rail-yard, silt-lock, salt-steps for records v4")
     for m in maps:
         if (m["columns"], m["rows"], m["cell_pixels"]) != (30, 15, 16):
             fail(5, "maps must use the 30 x 15, 16-pixel board")

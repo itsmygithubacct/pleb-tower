@@ -177,13 +177,20 @@ void pt_test_playthrough(void)
         tap(&game, &input, KITTYKB_KEY_ENTER);
         PT_CHECK_EQ_INT(game.phase, PT_PHASE_MAP_SELECT);
         while (pt_input_selected_map() != map) tap(&game, &input, KITTYKB_KEY_RIGHT);
-        screenshot(&game, "build/rail-yard-selection.ppm");
+        char path[96];
+        (void)snprintf(path, sizeof path, "build/%s-selection.ppm", pt_map(map)->id);
+        screenshot(&game, path);
         tap(&game, &input, KITTYKB_KEY_ENTER);
         PT_CHECK_EQ_INT(game.board.map, map);
         PT_CHECK_EQ_INT(game.campaign, campaign);
         PT_CHECK_EQ_INT(game.phase, PT_PHASE_BUILD);
-        screenshot(&game, map == 1u ? "build/rail-yard-ready.ppm" : "build/silt-lock-ready.ppm");
-        if (map == 2u && campaign == 0u)
+        (void)snprintf(path, sizeof path, "build/%s-ready.ppm", pt_map(map)->id);
+        screenshot(&game, path);
+        if (map == 3u && campaign == 0u)
+            play_campaign(&game, &input, salt_steps_holdout_orders, sizeof salt_steps_holdout_orders / sizeof salt_steps_holdout_orders[0]);
+        else if (map == 3u)
+            play_campaign(&game, &input, salt_steps_cordon_orders, sizeof salt_steps_cordon_orders / sizeof salt_steps_cordon_orders[0]);
+        else if (map == 2u && campaign == 0u)
             play_campaign(&game, &input, silt_lock_holdout_orders, sizeof silt_lock_holdout_orders / sizeof silt_lock_holdout_orders[0]);
         else if (map == 2u)
             play_campaign(&game, &input, silt_lock_cordon_orders, sizeof silt_lock_cordon_orders / sizeof silt_lock_cordon_orders[0]);
