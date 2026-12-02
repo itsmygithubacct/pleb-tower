@@ -15,6 +15,8 @@
 
 typedef struct pt_app {
     pt_game        game;
+    pt_game        demo;
+    unsigned       title_ticks;
     pt_renderer    renderer;
     pt_input_state input;
     pt_records     records;
@@ -44,6 +46,7 @@ static void on_event(kilix_game_host *host, void *user,
 {
     pt_app *self = user;
     kittyin_event mapped = *event;
+    self->title_ticks = 0u;
     if (event->kind == KITTYIN_EVENT_MOUSE) {
         kittyts_session *session = kilix_game_host_terminal(host);
         int x = event->data.mouse.x;
@@ -69,11 +72,21 @@ static bool on_step(kilix_game_host *host, void *user, double step_seconds)
     kittyin_gamepad_event event;
     ++self->input_ticks;
     kittyin_gamepads_poll(&self->gamepads, (int64_t)(self->input_ticks * 1000u / PT_TICK_HZ));
-    while (kittyin_gamepads_next(&self->gamepads, &event))
+    while (kittyin_gamepads_next(&self->gamepads, &event)) {
+        self->title_ticks = 0u;
         pt_input_gamepad_event(&self->input, &event);
+    }
     pt_input_apply(&self->game, &self->input);
     if (self->input.quit) kilix_game_host_request_stop(host);
     pt_game_advance(&self->game, step_seconds);
+    if (self->game.phase == PT_PHASE_TITLE && !pt_input_reduced_motion()) {
+        ++self->title_ticks;
+        if (self->title_ticks == 15u * PT_TICK_HZ) pt_game_start_demo(&self->demo);
+        if (self->title_ticks >= 15u * PT_TICK_HZ) {
+            pt_game_step(&self->demo, step_seconds);
+            if (self->title_ticks >= 42u * PT_TICK_HZ) self->title_ticks = 0u;
+        }
+    } else self->title_ticks = 0u;
     pt_audio_sync(&self->game);
     pt_audio_update(step_seconds);
     return true;
@@ -89,7 +102,8 @@ static bool on_render(kilix_game_host *host, void *user, double alpha)
         height > 0)
         pt_render_resize(&self->renderer, width, height);
 
-    pt_render_frame(&self->renderer, &self->game, alpha);
+    pt_render_frame(&self->renderer, self->title_ticks >= 15u * PT_TICK_HZ ?
+                    &self->demo : &self->game, alpha);
     if (!self->renderer.rgba) return true;
     return kittyts_present(session, self->renderer.rgba,
                            self->renderer.width, self->renderer.height);

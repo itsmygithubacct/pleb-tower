@@ -167,6 +167,41 @@ bool pt_fixture_place(pt_game *game, uint8_t pad, uint16_t kind)
     return true;
 }
 
+const char *pt_refit_name(const pt_fixture_def *definition)
+{
+    if (definition->role == PT_ROLE_RAPID) return "Pulse Fork";
+    if (definition->role == PT_ROLE_ARTILLERY) return "Sky Bell";
+    return NULL;
+}
+
+pt_tier_def pt_fixture_stats(const pt_fixture_def *definition, const pt_fixture *fixture, uint8_t tier)
+{
+    pt_tier_def stats = definition->tiers[tier];
+    if (!fixture->refit) return stats;
+    stats.damage_type = PT_DAMAGE_SPLASH;
+    if (definition->role == PT_ROLE_RAPID) {
+        stats.targets = PT_TARGETS_GROUND;
+        stats.rate *= 0.70f;
+        stats.range *= 0.90f;
+        stats.splash_radius = 0.75f + 0.25f * tier;
+    } else {
+        stats.targets = PT_TARGETS_AIR;
+        stats.range += 1.25f;
+        stats.rate *= 1.5f;
+    }
+    return stats;
+}
+
+bool pt_fixture_refit(pt_game *game, uint8_t pad)
+{
+    pt_fixture *fixture = pt_fixture_at_pad(game, pad);
+    if (!fixture || fixture->tier != 0u ||
+        !pt_refit_name(pt_fixture_def_at(game->campaign, fixture->kind)) ||
+        !pt_fixture_upgrade(game, pad)) return false;
+    fixture->refit = true;
+    return true;
+}
+
 bool pt_fixture_upgrade(pt_game *game, uint8_t pad)
 {
     const pt_fixture_def *definition;
@@ -410,7 +445,7 @@ float pt_fixture_range(const pt_game *game, const pt_fixture *fixture, uint8_t t
     const pt_tier_def *stats = &definition->tiers[tier];
     if (definition->role == PT_ROLE_SUPPORT) return stats->radius;
     if (definition->role == PT_ROLE_REROUTE) return (float)stats->pull_cells;
-    return stats->range * (fixture->present ? fixture->range_scale : 1.0f);
+    return pt_fixture_stats(definition, fixture, tier).range * (fixture->present ? fixture->range_scale : 1.0f);
 }
 
 static pt_unit *acquire_target(pt_game *game, const pt_fixture *fixture,
@@ -690,7 +725,9 @@ void pt_fixtures_update(pt_game *game, double dt)
         if (tier == NULL) continue;
         if (definition->role == PT_ROLE_SUPPORT)
             update_support(game, fixture, tier, step);
-        else
-            update_weapon(game, fixture, definition, tier, step);
+        else {
+            pt_tier_def weapon = pt_fixture_stats(definition, fixture, fixture->tier);
+            update_weapon(game, fixture, definition, &weapon, step);
+        }
     }
 }

@@ -22,8 +22,10 @@ bool pt_fixture_describe(const pt_game *game, const pt_fixture *fixture,
     if (definition == NULL || definition->role >= PT_ROLE_COUNT) return false;
     bool compare = upgrade && fixture->tier + 1u < PT_MAX_TIER;
     uint8_t next_tier = (uint8_t)(fixture->tier + (compare ? 1u : 0u));
-    const pt_tier_def *now = &definition->tiers[fixture->tier];
-    const pt_tier_def *next = &definition->tiers[next_tier];
+    pt_tier_def current = pt_fixture_stats(definition, fixture, fixture->tier);
+    pt_tier_def upgraded = pt_fixture_stats(definition, fixture, next_tier);
+    const pt_tier_def *now = &current;
+    const pt_tier_def *next = &upgraded;
     char range[24], hp[24], damage[24], rate[24], special[24], bonus[24], repair[24];
     float multiplier = fixture->present ? fixture->damage_scale : 1.0f;
     value(range, pt_fixture_range(game, fixture, fixture->tier),
@@ -48,7 +50,13 @@ bool pt_fixture_describe(const pt_game *game, const pt_fixture *fixture,
             "Long-range anti-air fire. Cannot shoot ground enemies.");
         (void)snprintf(lines[1], PT_DESCRIPTION_CAPACITY,
             "Damage %s | Shots/s %s | Range %s", damage, rate, range);
-        if (definition->role == PT_ROLE_RAPID) {
+        if (fixture->refit) {
+            (void)snprintf(lines[0], PT_DESCRIPTION_CAPACITY, "%s",
+                definition->role == PT_ROLE_RAPID ? "Pulse Fork bursts across packed ground lanes." :
+                "Sky Bell targets air groups with a wide blast.");
+            value(special, now->splash_radius, next->splash_radius, compare);
+            (void)snprintf(lines[3], PT_DESCRIPTION_CAPACITY, "Blast radius %s cells", special);
+        } else if (definition->role == PT_ROLE_RAPID) {
             if ((now->targets & PT_TARGETS_AIR) != 0u)
                 (void)snprintf(lines[0], PT_DESCRIPTION_CAPACITY,
                     "Rapid armor-piercing fire against ground and air.");
@@ -180,11 +188,14 @@ bool pt_unit_describe(uint8_t campaign, uint16_t kind,
     } else if (unit->on_threshold.active) {
         const pt_unit_def *child = pt_unit_def_at(campaign, unit->on_threshold.spawn);
         (void)snprintf(lines[2], PT_INTEL_LINE_CAPACITY,
+            "%s", unit->aura_per_second > 0.0f ? "Mobile pump repairs nearby escorts." :
             "Boss: damages nearby towers as it passes.");
         (void)snprintf(lines[3], PT_INTEL_LINE_CAPACITY,
             "At %.0f%% health: releases %u x %s.", (double)unit->on_threshold.value * 100.0,
             (unsigned int)unit->on_threshold.count, child != NULL ? child->name : "allies");
-        (void)snprintf(lines[5], PT_INTEL_LINE_CAPACITY, "Protect your towers with %s.",
+        if (unit->aura_per_second > 0.0f)
+            (void)snprintf(lines[5], PT_INTEL_LINE_CAPACITY, "Prepare anti-air before its tank ruptures.");
+        else (void)snprintf(lines[5], PT_INTEL_LINE_CAPACITY, "Protect your towers with %s.",
             role_name(campaign, PT_ROLE_VISION));
     } else if (unit->attack_kind == PT_ATTACK_FIXTURE) {
         (void)snprintf(lines[2], PT_INTEL_LINE_CAPACITY, "Stops on the road to fire at your towers.");

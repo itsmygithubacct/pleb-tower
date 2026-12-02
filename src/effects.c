@@ -23,6 +23,7 @@ void pt_effect_emit(pt_game *game, pt_effect_kind kind, float x, float y, float 
 void pt_effects_update(pt_game *game, double dt)
 {
     if (game == NULL || !isfinite(dt) || dt <= 0.0) return;
+    game->shake_remaining = fmaxf(0.0f, game->shake_remaining - (float)dt);
     for (size_t i = 0u; i < PT_MAX_EFFECTS; ++i) {
         pt_effect *effect = &game->effects[i];
         if (effect->remaining <= 0.0f) continue;

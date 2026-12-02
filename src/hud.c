@@ -693,7 +693,7 @@ static void selected_summary(const pt_game *game, const pt_fixture *fixture,
         target_mode_names[fixture->mode] : "?";
     if (definition->tiers[fixture->tier].targets == PT_TARGETS_NONE) mode = "Area";
     (void)snprintf(text, capacity, "%s T%u  %s  Range %.1f  HP %d/%d",
-        definition->name, (unsigned int)fixture->tier + 1u, mode,
+        fixture->refit ? pt_refit_name(definition) : definition->name, (unsigned int)fixture->tier + 1u, mode,
         (double)pt_fixture_range(game, fixture, fixture->tier),
         fixture->integrity, fixture->integrity_max);
 }
@@ -709,10 +709,15 @@ static void draw_selected_card(pt_renderer *renderer, const pt_game *game,
     definition = fixture != NULL ? pt_fixture_def_at(game->campaign, fixture->kind) : NULL;
     if (definition != NULL && pt_input_ui_panel() == PT_UI_PANEL_INSPECTOR) {
         (void)snprintf(detail, sizeof detail, "%s  T%u  |  HP %d/%d",
-            definition->name, (unsigned int)fixture->tier + 1u,
+            fixture->refit ? pt_refit_name(definition) : definition->name, (unsigned int)fixture->tier + 1u,
             fixture->integrity, fixture->integrity_max);
         ki_td_soft_fill_rect_px(renderer->soft, 8, 4, 464, 23, HUD_COLOUR_PANEL, 0.96f);
-        draw_text(renderer, 14, 8, detail, HUD_COLOUR_ACCENT, 1);
+        if (fixture->tier == 0u && pt_refit_name(definition)) {
+            draw_text(renderer, 14, 8, definition->name, HUD_COLOUR_TEXT, 1);
+            (void)snprintf(detail, sizeof detail, "[V] %s  %u", pt_refit_name(definition),
+                           (unsigned)definition->tiers[1].cost);
+            draw_text(renderer, 235, 8, detail, HUD_COLOUR_ACCENT, 1);
+        } else draw_text(renderer, 14, 8, detail, HUD_COLOUR_ACCENT, 1);
     }
     style = ui_style();
     style.font_scale = 1;
@@ -1504,6 +1509,12 @@ void pt_hud_draw(pt_renderer *renderer, const pt_game *game)
     if (renderer == NULL || renderer->soft == NULL || game == NULL) return;
     renderer->zoom_2x = pt_input_zoom_enabled();
     view = logical_view();
+    if (game->demo) {
+        draw_text(renderer, 18, 252, "LIVE FROM SILT LOCK", HUD_COLOUR_ACCENT, 2);
+        draw_text(renderer, 18, 292, "Pulse Fork / ground defense", HUD_COLOUR_TEXT, 1);
+        draw_text(renderer, 18, 316, "[ENTER / A] Deploy", HUD_COLOUR_ACCENT, 1);
+        return;
+    }
     apply_cursor_zoom(renderer, game);
     if (game->phase == PT_PHASE_BUILD ||
         game->phase == PT_PHASE_WAVE ||

@@ -113,6 +113,8 @@ static void fire_threshold_hook(pt_game *game, pt_unit *unit,
     if ((double)previous_integrity > boundary &&
         (double)unit->integrity <= boundary) {
         unit->threshold_fired = 1u;
+        game->shake_remaining = 0.20f;
+        pt_effect_emit(game, PT_EFFECT_SHIELD, unit->x, unit->y, 1.8f);
         if (!game->headless) pt_audio_cue(PT_CUE_UNIT_BOSS_SPLIT);
         spawn_hook_units(game, threshold, unit->x, unit->y, false);
     }

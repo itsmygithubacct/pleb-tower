@@ -22,7 +22,7 @@
 #define COLOUR_HUD       0x121418u
 
 static ki_td_soft_renderer soft_storage;
-static kilix_asset_image title_art;
+static kilix_asset_image title_art, refit_art, tender_art;
 static kilix_asset_image grounds[PT_MAP_COUNT];
 static kilix_asset_image fixture_images[PT_CAMPAIGN_COUNT];
 static kilix_asset_image unit_images[PT_CAMPAIGN_COUNT];
@@ -44,13 +44,15 @@ static bool draw_sprite(ki_td_soft_renderer *soft,
     ki_td_view view = {0};
     ki_td_rgba8 image;
     ki_td_rgba8 sprite;
-    if (!kilix_asset_image_is_valid(atlas) || cell >= 9u) return false;
+    if (!kilix_asset_image_is_valid(atlas)) return false;
+    unsigned columns = atlas->width / 32u;
+    if (!columns || cell >= columns * (atlas->height / 32u)) return false;
     view.scale = 1.0f;
     view.logical_width = PT_LOGICAL_WIDTH;
     view.logical_height = PT_LOGICAL_HEIGHT;
-    image = ki_td_rgba8_make(atlas->pixels, 96, 96);
+    image = ki_td_rgba8_make(atlas->pixels, (int)atlas->width, (int)atlas->height);
     sprite = ki_td_rgba8_subimage(
-        &image, (int)(cell % 3u) * 32, (int)(cell / 3u) * 32, 32, 32);
+        &image, (int)(cell % columns) * 32, (int)(cell / columns) * 32, 32, 32);
     ki_td_soft_rgba_resized(soft, &view, x, y, &sprite, size, size, alpha);
     return true;
 }
@@ -67,6 +69,8 @@ bool pt_render_init(pt_renderer *renderer, int width, int height)
         pt_render_shutdown(renderer);
         return false;
     }
+    load_image(&tender_art, "graphics/bitmaps/lock-tender.png", 32u, 32u);
+    load_image(&refit_art, "graphics/bitmaps/pulse-fork.png", 32u, 32u);
     load_image(&title_art, "graphics/bitmaps/signal-station.png", PT_LOGICAL_WIDTH, PT_LOGICAL_HEIGHT);
     for (uint8_t map = 0u; map < PT_MAP_COUNT; ++map)
         load_image(&grounds[map], pt_map(map)->backdrop, 480u, 240u);
@@ -84,6 +88,8 @@ void pt_render_shutdown(pt_renderer *renderer)
     free(renderer->display);
     renderer->display = NULL;
     kilix_asset_image_clear(&title_art);
+    kilix_asset_image_clear(&refit_art);
+    kilix_asset_image_clear(&tender_art);
     for (uint8_t map = 0u; map < PT_MAP_COUNT; ++map)
         kilix_asset_image_clear(&grounds[map]);
     for (size_t i = 0u; i < PT_CAMPAIGN_COUNT; ++i) {
@@ -179,7 +185,8 @@ void pt_render_unit_icon(pt_renderer *renderer, uint8_t campaign, uint16_t kind,
 {
     const pt_unit_def *unit = pt_unit_def_at(campaign, kind);
     if (renderer == NULL || renderer->soft == NULL || unit == NULL || size <= 0) return;
-    (void)draw_sprite(renderer->soft, &unit_images[campaign], unit->atlas_row,
+    (void)draw_sprite(renderer->soft, unit->atlas_row == 9u ? &tender_art : &unit_images[campaign],
+        unit->atlas_row == 9u ? 0u : unit->atlas_row,
         (float)x, (float)y, size, 1.0f);
 }
 
@@ -392,10 +399,10 @@ void pt_render_frame(pt_renderer *renderer, const pt_game *game, double alpha)
             ? (float)fixture->integrity / (float)fixture->integrity_max
             : 1.0f;
         const pt_fixture_def *def = pt_fixture_def_at(game->campaign, fixture->kind);
-        if (!def || !draw_sprite(soft, &fixture_images[game->campaign],
-                def->atlas_row, (float)(pad->x * PT_CELL_PIXELS - 2),
-                (float)(pad->y * PT_CELL_PIXELS - 4), 20,
-                0.55f + 0.45f * damage))
+        const kilix_asset_image *sprite = fixture->refit ? &refit_art : &fixture_images[game->campaign];
+        if (!def || !draw_sprite(soft, sprite, fixture->refit ? 0u : def->atlas_row,
+                (float)(pad->x * PT_CELL_PIXELS - 2), (float)(pad->y * PT_CELL_PIXELS - 4),
+                20, 0.55f + 0.45f * damage))
             ki_td_soft_fill_rect_px(soft,
                                 (float)(pad->x * PT_CELL_PIXELS) + 2.0f,
                                 (float)(pad->y * PT_CELL_PIXELS) + 2.0f,
@@ -424,8 +431,8 @@ void pt_render_frame(pt_renderer *renderer, const pt_game *game, double alpha)
         float radius = def && def->mass >= 5u ? 7.0f : 4.0f;
         ki_td_soft_fill_ellipse_px(soft, cx, cy + 5.0f,
             (float)size * 0.4f, 3.0f, 0x000000u, 0.4f);
-        if (!def || !draw_sprite(soft, &unit_images[game->campaign],
-                def->atlas_row, cx - (float)size / 2.0f,
+        if (!def || !draw_sprite(soft, def->atlas_row == 9u ? &tender_art : &unit_images[game->campaign],
+                def->atlas_row == 9u ? 0u : def->atlas_row, cx - (float)size / 2.0f,
                 cy - (float)size / 2.0f, size, 1.0f))
             ki_td_soft_fill_circle_px(soft,
                                   unit->x * (float)PT_CELL_PIXELS,
@@ -475,15 +482,18 @@ void pt_render_frame(pt_renderer *renderer, const pt_game *game, double alpha)
 
     const uint8_t *logical = ki_td_soft_pack_rgba(soft);
     if (!logical || !renderer->display) return;
+    int shake = game->phase == PT_PHASE_WAVE && game->shake_remaining > 0.0f &&
+        !pt_input_reduced_motion() ? ((game->tick / 2u) % 2u ? 1 : -1) : 0;
     for (int y = 0; y < renderer->height; ++y) {
         for (int x = 0; x < renderer->width; ++x) {
             uint8_t *dest = renderer->display +
                 ((size_t)y * (size_t)renderer->width + (size_t)x) * 4u;
             int lx, ly;
-            if (pt_render_pointer(renderer, x, y, &lx, &ly))
+            if (pt_render_pointer(renderer, x, y, &lx, &ly)) {
+                if (ly < PT_PLAYFIELD_HEIGHT && lx > 0 && lx + 1 < PT_LOGICAL_WIDTH) lx += shake;
                 memcpy(dest, logical +
                     ((size_t)ly * PT_LOGICAL_WIDTH + (size_t)lx) * 4u, 4u);
-            else {
+            } else {
                 dest[0] = 0x0b; dest[1] = 0x10; dest[2] = 0x14; dest[3] = 0xff;
             }
         }

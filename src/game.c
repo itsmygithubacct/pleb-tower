@@ -81,6 +81,21 @@ void pt_game_init_map(pt_game *game, uint8_t map, uint8_t campaign, uint64_t see
     begin_build_phase(game);
 }
 
+void pt_game_start_demo(pt_game *game)
+{
+    pt_game_init_map(game, 2u, 0u, 755u);
+    game->demo = true;
+    game->headless = true;
+    (void)pt_fixture_place(game, 1u, 0u);
+    (void)pt_fixture_refit(game, 1u);
+    (void)pt_fixture_place(game, 2u, 1u);
+    (void)pt_fixture_place(game, 3u, 0u);
+    (void)pt_fixture_place(game, 4u, 4u);
+    game->wave.index = 3u;
+    begin_build_phase(game);
+    pt_game_call_wave_early(game);
+}
+
 void pt_game_call_wave_early(pt_game *game)
 {
     if (!game || game->phase != PT_PHASE_BUILD) return;

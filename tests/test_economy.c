@@ -169,6 +169,13 @@ static void test_records_round_trip_and_corrupt_defaults(void)
     records.cleared[0][0] = 0u;
     PT_CHECK(pt_campaign_unlocked(&records, 1u), "Rail Yard clear also unlocks CORDON");
     records.cleared[0][0] = 1u;
+    game.endless = true;
+    game.cleared_waves = 18u;
+    pt_save_note_run(&records, &game, false);
+    game.cleared_waves = 6u;
+    pt_save_note_run(&records, &game, false);
+    PT_CHECK_EQ_INT(records.endless_best[1][0], 18);
+    PT_CHECK_EQ_INT(records.runs[1][0], 1);
     PT_CHECK(pt_save_store_records(&records), "store separate map scores");
     PT_CHECK(pt_save_load_records(&loaded), "load separate map scores");
     PT_CHECK(memcmp(&loaded, &records, sizeof records) == 0, "all map records round trip");
@@ -223,6 +230,8 @@ static void test_records_round_trip_and_corrupt_defaults(void)
     settings.gain_ambience = 0.375f;
     settings.gain_sfx = 0.625f;
     settings.gain_ui = 0.875f;
+    settings.difficulty = 1u;
+    settings.schematic = true;
     settings.text_scale = 3u;
     settings.reduced_motion = true;
     settings.zoom_default = true;
@@ -234,6 +243,7 @@ static void test_records_round_trip_and_corrupt_defaults(void)
                  loaded_settings.gain_sfx == settings.gain_sfx &&
                  loaded_settings.gain_ui == settings.gain_ui &&
                  loaded_settings.text_scale == settings.text_scale &&
+                 loaded_settings.schematic && loaded_settings.difficulty == 1u &&
                  loaded_settings.reduced_motion ==
                      settings.reduced_motion &&
                  loaded_settings.zoom_default == settings.zoom_default,

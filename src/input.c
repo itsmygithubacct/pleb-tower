@@ -31,7 +31,8 @@ enum pt_input_action {
     PT_ACTION_MUTE,
     PT_ACTION_SPEED,
     PT_ACTION_INTEL,
-    PT_ACTION_GAMEPAD_WAVE
+    PT_ACTION_GAMEPAD_WAVE,
+    PT_ACTION_REFIT
 };
 
 enum pt_ui_panel_kind {
@@ -175,6 +176,8 @@ static void configure_actions(void)
     bind_key(PT_ACTION_CONFIRM, (uint32_t)' ');
     bind_key(PT_ACTION_CANCEL, KITTYKB_KEY_ESCAPE);
     bind_key(PT_ACTION_CYCLE, (uint32_t)'t');
+    bind_key(PT_ACTION_REFIT, (uint32_t)'v');
+    bind_button(PT_ACTION_REFIT, 8u);
     bind_key(PT_ACTION_UPGRADE, (uint32_t)'u');
     bind_key(PT_ACTION_REPAIR, (uint32_t)'r');
     bind_key(PT_ACTION_SELL, KITTYKB_KEY_BACKSPACE);
@@ -259,6 +262,7 @@ static void consume_action(pt_input_state *input,
     case PT_ACTION_CYCLE:
         input->cycle_mode = true;
         break;
+    case PT_ACTION_REFIT: input->refit = true; break;
     case PT_ACTION_UPGRADE:
         input->upgrade = true;
         break;
@@ -446,6 +450,12 @@ static void apply_pointer_to_controls(pt_game *game, pt_input_state *input)
         return;
     }
 
+    if ((game->phase == PT_PHASE_BUILD || game->phase == PT_PHASE_WAVE) &&
+        ui.panel == PT_UI_PANEL_INSPECTOR && y >= 4 && y < 27 && x >= 230 && x < 472) {
+        input->confirm = false;
+        input->refit = true;
+        return;
+    }
     if (game->phase == PT_PHASE_PAUSE) {
         if (x >= 8 && x < 472 && y >= 78 && y < 78 + PT_PAUSE_MENU_COUNT * row_height)
             ui.pause_focus.selected = (size_t)((y - 78) / row_height);
@@ -716,6 +726,7 @@ static void direct_fixture_actions(pt_game *game,
                                    const pt_input_state *input)
 {
     if (game->cursor.pad == 0u) return;
+    if (input->refit) (void)pt_fixture_refit(game, game->cursor.pad);
     if (input->upgrade)
         (void)pt_fixture_upgrade(game, game->cursor.pad);
     if (input->repair)

@@ -657,6 +657,10 @@
                 {
                   "type": "scout",
                   "count": 8
+                },
+                {
+                  "type": "lock-tender",
+                  "count": 1
                 }
               ]
             },
@@ -869,6 +873,10 @@
                 {
                   "type": "shouter",
                   "count": 8
+                },
+                {
+                  "type": "lock-tender",
+                  "count": 1
                 }
               ]
             },
@@ -1289,6 +1297,10 @@
                 {
                   "type": "scout",
                   "count": 5
+                },
+                {
+                  "type": "lock-tender",
+                  "count": 1
                 }
               ]
             },
@@ -1450,6 +1462,10 @@
                 {
                   "type": "shouter",
                   "count": 5
+                },
+                {
+                  "type": "lock-tender",
+                  "count": 1
                 }
               ]
             },
@@ -2042,6 +2058,34 @@
             "spawn": "shielded",
             "count": 4
           }
+        },
+        {
+          "id": "lock-tender",
+          "name": "Lock Tender",
+          "integrity": 720,
+          "armor": 5,
+          "shield": 80,
+          "shield_regen_delay": 3.0,
+          "speed": 0.8,
+          "air": false,
+          "hardened": true,
+          "mass": 5,
+          "currency": 35,
+          "atlas": "units-array",
+          "atlas_row": 9,
+          "attack": null,
+          "on_death": null,
+          "aura": {
+            "kind": "repair",
+            "radius": 2.0,
+            "amount_per_second": 12.0
+          },
+          "emit": null,
+          "on_threshold": {
+            "integrity_fraction": 0.5,
+            "spawn": "scout",
+            "count": 2
+          }
         }
       ],
       "waves": [
@@ -2274,6 +2318,10 @@
             {
               "type": "scout",
               "count": 8
+            },
+            {
+              "type": "lock-tender",
+              "count": 1
             }
           ]
         },
@@ -2851,6 +2899,34 @@
             "spawn": "shield-line",
             "count": 4
           }
+        },
+        {
+          "id": "lock-tender",
+          "name": "Lock Tender",
+          "integrity": 720,
+          "armor": 5,
+          "shield": 80,
+          "shield_regen_delay": 3.0,
+          "speed": 0.8,
+          "air": false,
+          "hardened": true,
+          "mass": 5,
+          "currency": 35,
+          "atlas": "units-civilian",
+          "atlas_row": 9,
+          "attack": null,
+          "on_death": null,
+          "aura": {
+            "kind": "repair",
+            "radius": 2.0,
+            "amount_per_second": 12.0
+          },
+          "emit": null,
+          "on_threshold": {
+            "integrity_fraction": 0.5,
+            "spawn": "camera-drone",
+            "count": 2
+          }
         }
       ],
       "waves": [
@@ -3035,6 +3111,10 @@
             {
               "type": "shouter",
               "count": 8
+            },
+            {
+              "type": "lock-tender",
+              "count": 1
             }
           ]
         },

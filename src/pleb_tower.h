@@ -136,6 +136,7 @@ typedef struct pt_fixture {
     uint8_t  tier;              /* 0..PT_MAX_TIER-1 */
     uint8_t  pad;               /* 1-based pad id, 0 = empty slot */
     uint8_t  mode;              /* pt_target_mode */
+    bool     refit;
     uint8_t  present;
     int32_t  integrity;
     int32_t  integrity_max;
@@ -148,6 +149,9 @@ typedef struct pt_fixture {
 
 void pt_fixtures_reset(pt_game *game);
 bool pt_fixture_place(pt_game *game, uint8_t pad, uint16_t kind);
+const char *pt_refit_name(const pt_fixture_def *definition);
+pt_tier_def pt_fixture_stats(const pt_fixture_def *definition, const pt_fixture *fixture, uint8_t tier);
+bool pt_fixture_refit(pt_game *game, uint8_t pad);
 bool pt_fixture_upgrade(pt_game *game, uint8_t pad);
 bool pt_fixture_sell(pt_game *game, uint8_t pad);
 bool pt_fixture_repair(pt_game *game, uint8_t pad);
@@ -285,6 +289,8 @@ struct pt_game {
     uint64_t            rng;           /* game-owned deterministic PRNG */
     double              elapsed;
     uint32_t            fixtures_lost;
+    float               shake_remaining;
+    bool                demo;
     bool                endless;
     uint32_t            cleared_waves;
     bool                headless;
@@ -297,6 +303,7 @@ void pt_game_step(pt_game *game, double dt);
 /* One host tick: fast-forward repeats fixed steps without changing their size. */
 void pt_game_advance(pt_game *game, double dt);
 void pt_game_set_phase(pt_game *game, pt_phase phase);
+void pt_game_start_demo(pt_game *game);
 void pt_game_call_wave_early(pt_game *game);
 uint32_t pt_rand(pt_game *game);
 /* Deterministic [0,1) — never use rand() or drand48() anywhere in this tree. */
@@ -362,7 +369,7 @@ struct kittyin_gamepad_event;
 
 typedef struct pt_input_state {
     int8_t move_x, move_y;
-    bool   confirm, cancel, upgrade, sell, repair, cycle_mode;
+    bool   refit, confirm, cancel, upgrade, sell, repair, cycle_mode;
     bool   call_wave, pause, zoom, quit;
     bool   help, mute, speed, intel, gamepad_wave;
 } pt_input_state;
