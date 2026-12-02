@@ -1,35 +1,29 @@
 # Pleb Tower
 
-Pleb Tower is a terminal-native, top-down tower defense game for Kitty-protocol
-terminals, built in C11 on the shared Kilix game stack.
+Build on the inside of a bend, call the next wave early for salvage, and keep the blue hub standing. In **HOLDOUT**, the residents defend their block against the Array. Clear any district to unlock **CORDON**, take the other side, and defend the same road in reverse.
 
-Installable on demand from the Kilix content catalog as `pleb-tower`
-(`kilix games play pleb-tower`, or `kilix install pleb-tower`); the catalog pins
-commit `9e4595ee`.
+![The relay station at sunset on the Pleb Tower title screen.](docs/signal-station.png)
 
-![HOLDOUT on Rail Yard: upgraded defenses firing at Array machines during wave 10.](docs/gameplay.png)
+## Choose a district
 
-*HOLDOUT on Rail Yard, wave 10 of 15. Captured from the game renderer during a normal-budget playthrough.*
+| District | HOLDOUT / CORDON waves | Build pads | What to watch |
+| --- | --- | --- | --- |
+| Maple Loop | 15 / 12 | 23 | A sheltered hairpin lets early guns cover a long stretch of road. |
+| Rail Yard | 15 / 12 | 20 | The loading bend has good sightlines but exposes towers to return fire. |
+| Silt Lock | 10 / 9 | 20 | Three stretches of causeway share a central battery. Two bosses arrive in the final escort. |
+| Salt Steps | 6 / 6 | 12 | A short deployment with early air traffic. Cover both stair landings. |
 
-## What it does
+![A HOLDOUT defense firing on Salt Steps.](docs/salt-steps.png)
 
-- Two campaigns on two maps: in HOLDOUT the residents of Maple Loop defend
-  against the Array's machines; in CORDON you command the Array against civilian
-  groups. Clearing HOLDOUT on either map unlocks CORDON on both.
-- Maple Loop (23 build pads) and Rail Yard (20 pads), each with separately tuned
-  waves ending in a boss.
-- Eight tower roles and nine enemy types, including armour-piercing fire,
-  hardened frames, splitters, air units, repairers and Suppressors.
-- Upgrades, repairs, targeting modes, an enemy field guide, double speed, zoom,
-  and per-map, per-campaign records.
-- Keyboard, mouse and gamepad controls.
-- Headless self-tests, deterministic frame and audio renders, and a balance
-  simulator that runs the shipping combat code.
+Choose **Endless** on the map screen to keep your defenses after the final wave. The last four formations return with stronger units after each boss. The game records your longest hold separately for each side and district.
 
-## Quick start
+The eight base tower roles include weapons, control and support. At the first upgrade, a rapid gun can become a **Pulse Fork**, exchanging piercing shots for short-range ground blasts. Artillery can become a **Sky Bell** with longer reach and air targeting. The **Lock Tender** repairs nearby units and releases two flyers when its tank breaks at half health.
 
-Needs a C11 compiler, make, Python 3, zlib, libm, pthreads, and a Kitty-protocol
-terminal (Kilix, kitty, Ghostty, WezTerm).
+![CORDON defenses on the Silt Lock causeway.](docs/silt-lock.png)
+
+## Build and launch
+
+Use a C11 compiler, Make, Python 3, zlib, libm, pthreads and a Kitty graphics protocol terminal. The build uses the pinned recursive submodules. Pillow is needed to cook or verify graphics. Audio is optional.
 
 ```sh
 git clone --recurse-submodules https://github.com/itsmygithubacct/pleb-tower.git
@@ -38,70 +32,44 @@ make
 ./pleb-tower
 ```
 
-From Kilix: Kilix 95 Start → Programs → Games → Pleb Tower; the TUI's
-Programs → Games → Pleb Tower; or `kilix games play pleb-tower`. The first
-launch downloads and builds the pinned version; `--setup-only` installs it
-ahead of time, and `kilix games enable pleb-tower` shows it if it was hidden.
+From Kilix, choose Pleb Tower under Games or run `kilix games play pleb-tower`. The catalog controls the installed revision. From a checkout, these commands start specific operations or run offline checks.
 
-## Usage
+```sh
+./pleb-tower --map salt-steps --campaign 0
+./pleb-tower --map silt-lock --campaign 1 --endless --mute
+./pleb-tower --selftest
+./pleb-tower --render-test frame.ppm
+./pleb-tower --audio-test bank.wav
+make test
+make release-gate
+```
+
+## Controls
 
 | Action | Keyboard | Mouse | Gamepad |
 | --- | --- | --- | --- |
-| Move cursor | WASD / arrows | pointer | stick / d-pad |
-| Place / confirm | Enter / Space | left click | A |
-| Cancel | Escape | right click | B |
-| Upgrade / Repair / Sell | U / R / Backspace | inspector buttons | Y / LB / LB + A |
-| Call wave early | Tab | countdown | RB |
-| Combat speed 1x / 2x | F | speed label | RB during combat |
-| Enemy field guide | I | NEXT enemy / [I] | Back / Select |
-| Pause menu (and Exit game) | Esc / P | — | Start |
-| Help / Mute | H / M | — | — |
+| Move / choose | WASD or arrows | Pointer | Stick / d-pad |
+| Build / confirm | Enter or Space | Left click | A |
+| Close / back | Esc | Right click | B |
+| Campaign / Endless on map screen | T | Mode label | X |
+| Upgrade / branch refit | U / V | Upgrade / gold refit label | Y / LB + Y |
+| Repair / sell | R / Backspace | Inspector rows | LB / LB + A |
+| Target mode | T | Inspector rows | X |
+| Call wave early | Tab | Countdown | RB |
+| Combat speed | F | Speed label | RB |
+| Enemy field guide | I | Enemy in NEXT row | Back / Select |
+| Zoom | Z | Wheel | Right stick click |
+| Pause and settings | P or Esc | Right click on board | Start |
+| Help / mute | H / M | Help label | |
 
-| Command | What it does |
-|---|---|
-| `./pleb-tower --map rail-yard --campaign 0` | start Rail Yard in HOLDOUT (`--campaign 1` is CORDON) |
-| `./pleb-tower --mute` | play without audio |
-| `./pleb-tower --selftest` | headless integrity check |
-| `./pleb-tower --render-test f.ppm`, `--audio-test f.wav` | one deterministic frame, or the sound bank without a device |
-| `make test`, `make sanitize` | unit suites and full player-input runs; ASan/UBSan |
-| `make balance`, `make test-terminal`, `make release-gate` | strategy runs, a real-PTY terminal test, everything together |
+The first wave waits while you build. Pause to set volume, change motion effects, or switch between illustrated terrain and a high-contrast schematic. Calm, Standard and Storm set enemy health for the next deployment. Settings, campaign unlocks, clear records and endless high scores use the Kilix state store in `$XDG_DATA_HOME/pleb-tower`, normally `~/.local/share/pleb-tower`.
 
-The full guide (first-wave advice, beacons, the HUD, targeting) and the
-complete control table are in [docs/gameplay.md](docs/gameplay.md).
+## Project guides
 
-## How it works
-
-```
- content/campaigns.json ──tools/compile_content.py──▶ generated C header (never checked in)
- assets/graphics masters ──make graphics──▶ atlases ─┐
- assets/audio sources   ──make audio────▶ sound bank ┤
-                                                      ▼
- src/  fixed-step simulation, towers, waves ──▶ kilix-game-sdk:
-                                               kilix-ui, kilix-top-down-engine, kilix-assets,
-                                               kilix-world, kilix-story, kilix-game-kit
-                                               (terminal session, soft-raster, pcm-mixer, kilix-state)
-```
-
-Both maps, both fixture sets, both enemy rosters and the map-specific wave
-scripts live in one JSON file; the content compiler validates geometry, waves and
-stable map slots and generates a C header at build time. Art is cooked from
-immutable masters into atlases and checked against a manifest; the sound bank is
-rebuilt and verified the same way. The game runs the same fixed simulation steps
-at 1x and 2x speed. The release gate runs reviewed build orders through the
-shipping binary, so the balance figures come from the real combat code rather
-than a model. Assets are found relative to the executable, so the game can be
-launched from any directory.
-
-## Documentation
-
-- [docs/gameplay.md](docs/gameplay.md): story, campaigns and maps, launching
-  and building, the gameplay guide, all controls and the eight tower roles.
-- [docs/development.md](docs/development.md): every verification target, the
-  balance evidence and the content pipeline.
-- [docs/provenance.md](docs/provenance.md): where the art, score and sound
-  effects come from. Sprite sheets, the Maple Loop background and the score were
-  generated from original project prompts; sound effects are procedural or built
-  from CC0/public-domain recordings.
+- [Gameplay and controls](docs/gameplay.md)
+- [Build, verification and balance](docs/development.md)
+- [Asset provenance](assets/PROVENANCE.md)
+- [Changelog](CHANGELOG.md)
 
 ## Related repositories
 

@@ -18,13 +18,7 @@ make release-gate    # tests, sanitizers, asset verification, balance, terminal
 ```
 
 The reviewed spending priorities in `content/build_orders.json` run through the
-shipping combat code with real funds, placement, upgrades, and repairs. Maple
-Loop clears at 20/20 integrity in HOLDOUT and 17/20 in CORDON; Rail Yard clears
-both at 20/20. Simulation times are about 6.9 / 10.3 minutes on Maple Loop and
-12.3 / 7.3 minutes on Rail Yard, excluding planning. The player-input tests
-complete all four runs at mixed 1x/2x speed and verify separate records, saved
-unlocks, map selection, and restart behavior. Persistence tests migrate a real
-v1 save payload without losing scores. Ground-only, unsupported, and economy-only
+shipping combat code with real funds, placement, upgrades, and repairs. The standard-difficulty integrity results for HOLDOUT and CORDON are 20/17 on Maple Loop, 20/20 on Rail Yard, 19/20 on Silt Lock and 13/20 on Salt Steps. Salt Steps takes about three to four simulated minutes. The player-input tests complete all eight deployments at mixed speed and verify separate records, unlocks, map selection and restart. Persistence tests cover legacy one- and two-district records. Ground-only, unsupported, and economy-only
 HOLDOUT strategies still lose on Maple Loop.
 
 Enemy spawns use their campaign's stats, including the 4,600-health CORDON boss
@@ -40,7 +34,7 @@ reviewable frames and an audio preview into `build/`.
 
 ## Content
 
-`content/campaigns.json` is the single source of truth for both maps, both
+`content/campaigns.json` is the single source of truth for four maps, both
 fixture sets, both rosters and the map-specific wave scripts. `tools/compile_content.py`
 validates geometry, campaign overrides, waves and stable map slots and generates a C header. Generated content is
 never checked in.

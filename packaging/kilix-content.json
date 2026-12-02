@@ -2,8 +2,8 @@
   "schema_version": 1,
   "id": "pleb-tower",
   "name": "Pleb Tower",
-  "summary": "Terminal-native tower defense. An autonomous pacification force has designated Maple Loop a non-compliant sector. Hold the block.",
-  "version": "0.1.0",
+  "summary": "Terminal-native tower defense. Defend four districts in two campaigns or hold the line in Endless.",
+  "version": "0.2.4",
   "launch": {
     "mode": "graphics",
     "executable": "pleb-tower",

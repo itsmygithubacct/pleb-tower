@@ -17,7 +17,7 @@ WezTerm.
 
 *HOLDOUT on Rail Yard, wave 10 of 15. Captured from the game renderer during a normal-budget playthrough.*
 
-## Two campaigns, two maps
+## Campaigns and districts
 
 Choose a campaign, then preview a map before deploying. Each map plays in both directions.
 
@@ -26,7 +26,7 @@ Choose a campaign, then preview a map before deploying. Each map plays in both d
 | You are | The residents | A Sector Controller of the Array |
 | Advancing | Array machines | Civilian groups |
 | Defending | The block hub | The relay node |
-| Waves | 15, ending in a boss | 12, ending in a boss |
+| Waves | 6 to 15, depending on district | 6 to 12, depending on district |
 | Currency | Salvage | Allocation |
 
 **Maple Loop** has sheltered neighborhood bends and 23 build pads.
@@ -35,7 +35,11 @@ bend, and 20 pads. Its waves are tuned separately: HOLDOUT has a gentler opening
 cadence, and CORDON introduces smaller groups of attackers before its late push.
 CORDON starts with 350 Allocation on Rail Yard to support its exposed positions.
 
-Clearing HOLDOUT on either map unlocks CORDON on both. Best integrity, fastest
+**Silt Lock** winds around tidal pumps. Both sides meet a pair of bosses at the final gate. **Salt Steps** has twelve pads and six waves. Its short road rewards guns on the inside of corners.
+
+Press **T** at deployment to switch between Campaign and Endless. Endless keeps the final four formations in rotation. Each completed rotation adds 40 percentage points to enemy base health. The high score counts fully cleared waves and is saved during the next build phase.
+
+Clearing HOLDOUT on any map unlocks CORDON across all districts. Best integrity, fastest
 clear, unspent currency, and run counts are saved separately for every map and
 campaign. Existing records become Maple Loop records automatically. Restart
 keeps the selected map; Choose campaign lets you select a different map.
@@ -79,7 +83,7 @@ The board scales with the terminal window; assets are located relative to the
 executable, so launching from another directory works too. Audio is optional
 when no output device is available.
 
-For a first HOLDOUT attempt, put two Rail Spikes on the green pads along the
+For a first Maple Loop HOLDOUT attempt, put two Rail Spikes on the green pads along the
 lower-left hairpin. Add anti-air before drones arrive, Floodlights against
 Suppressors, and a Workshop near the cluster to boost damage and repair it.
 An air warning appears one round before the first drones (HOLDOUT wave 5,
@@ -127,7 +131,7 @@ and control attacks and broken shields have distinct pulses. These brief
 effects stay on the battlefield, freeze while paused, and the bursts are
 suppressed by the reduced-motion setting.
 
-Both maps have scenery authored against their road layouts: Maple Loop's autumn
+All districts have scenery authored against their road layouts: Maple Loop's autumn
 neighborhood and Rail Yard's warehouses, parked freight cars, and gravel sidings.
 The enemy route is a continuous asphalt road with curbs and direction markers.
 Rail Yard's concrete foundations are drawn at exact build coordinates, so every
@@ -142,7 +146,7 @@ image and runtime bitmap to catch stale artwork.
 | Place / confirm | Enter / Space | left click | A |
 | Cancel | Escape | right click | B |
 | Cycle targeting | T | mode chip | X |
-| Upgrade | U | Upgrade | Y |
+| Upgrade / branch refit | U / V | Upgrade / gold header label | Y / LB + Y |
 | Repair | R | Repair | LB |
 | Sell | Backspace | Sell | LB + A |
 | Call wave early | Tab | countdown | RB |
@@ -155,12 +159,12 @@ image and runtime bitmap to catch stale artwork.
 | Exit game | Esc, select Exit game, Enter | Exit game in pause menu | Start, select Exit game, A |
 
 Escape closes an open shop or inspector. On the board it opens the pause menu,
-which offers resume, restart, campaign selection, and Exit game. Escape on the
+which offers resume, restart, campaign selection, volume, next-run difficulty, renderer detail, reduced motion and Exit game. Escape on the
 title screen also opens this menu. Q does not quit the game.
 In zoom mode, keyboard and gamepad movement pan the view; mouse selection
 stays within the current view without moving the camera.
 
-## The eight roles
+## Weapons and refits
 
 Every fixture occupies exactly one slot in the taxonomy, and the content
 compiler enforces that as a structural invariant.
@@ -168,7 +172,11 @@ compiler enforces that as a structural invariant.
 `rapid` · `artillery` · `control` · `reroute` · `antiair` · `disable` ·
 `vision` · `support`
 
-Nine unit types answer them: piercing rapid fire bypasses armour, **hardened**
+Ten unit types test those defenses. Piercing rapid fire bypasses armour, **hardened**
 frames ignore stun and entangle outright, splitters punish pure single-target,
 air punishes a ground-only board, repair units punish chip damage, and
 Suppressors halt at range and shoot your fixtures.
+
+At tier one, the inspector offers a branch at the regular upgrade price. The Pulse Fork trades a rapid gun’s armor penetration and some reach for area damage. The Sky Bell converts a mortar into long-range anti-air artillery. Both keep their specialization at the last tier. A workshop can support either.
+
+Watch for the Lock Tender near the end of each operation. It repairs its escorts and releases flyers at half health. A passing boss can destroy a tower, so keep the final bend covered by more than one weapon.
