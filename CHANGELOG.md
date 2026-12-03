@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- Starting in a terminal that is still opening its tab no longer fails:
+  the graphics probe waits three seconds and runs once more when the
+  reply comes late, so `kilix games play` reaches the title screen.
+
 ## 0.2.4
 
 - Added Silt Lock and Salt Steps, including a paired boss escort and a six-wave short operation. All four districts support HOLDOUT and CORDON.

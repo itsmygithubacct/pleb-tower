@@ -285,7 +285,14 @@ int main(int argc, char **argv)
     if (!direct_campaign) pt_game_set_phase(&app.game, PT_PHASE_TITLE);
     pt_audio_sync(&app.game);
 
+    /* A terminal that is still opening its tab can answer the graphics
+     * probe late: wait longer, then start once more, so a late reply
+     * still counts instead of ending the game before it starts. */
+    options.terminal.framebuffer.probe_timeout_ms = 3000;
     int status = kilix_game_host_run(&host, &options, &callbacks, &app);
+    if (status != EXIT_SUCCESS && host.terminal_errno == ENOTSUP &&
+        host.suspension_count == 0)
+        status = kilix_game_host_run(&host, &options, &callbacks, &app);
 
     pt_audio_shutdown();
     if (status != EXIT_SUCCESS && host.terminal_errno != 0)
