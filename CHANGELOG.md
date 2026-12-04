@@ -17,6 +17,9 @@
   the frequent artillery and disable shots no longer drown out wave alerts,
   and the title music is no longer 7 dB quieter than the boss music.
   `make verify-audio` checks the policy.
+- Moved to kilix-game-sdk d86342a (v0.7.0 with the quit-restore fix), the
+  revision kilix-games uses. Rendering is byte-identical; the release gate
+  passes.
 - The volume setting follows a squared taper, so each 25% step is clearly
   audible. 75% used to be only 2.5 dB below 100%.
 
