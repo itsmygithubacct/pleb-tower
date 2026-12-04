@@ -1,21 +1,33 @@
 {
   "schema_version": 1,
-  "id": "pleb-tower",
-  "name": "Pleb Tower",
-  "summary": "Terminal-native tower defense. Defend four districts in two campaigns or hold the line in Endless.",
-  "version": "0.2.4",
-  "launch": {
-    "mode": "graphics",
-    "executable": "pleb-tower",
-    "preferred_geometry": {"columns": 120, "rows": 34}
-  },
-  "build": {
-    "command": ["make"],
-    "artifacts": ["pleb-tower"]
-  },
-  "capabilities": ["kitty-graphics", "kitty-keyboard", "audio-optional"],
-  "requires": {
-    "c_standard": "c11",
-    "libraries": ["zlib", "pthread", "libm"]
-  }
+  "content": [
+    {
+      "id": "pleb-tower",
+      "label": "Pleb Tower",
+      "kind": "game",
+      "icon": "games",
+      "description": "Build roadside defenses across four districts, then switch sides and defend the same roads in reverse.",
+      "source": {
+        "type": "git",
+        "repository": "https://github.com/itsmygithubacct/pleb-tower",
+        "ref": "b1d043ff653cf24255ee93e33a3212feef11f678"
+      },
+      "binary": "pleb-tower",
+      "build": [
+        "make",
+        "all"
+      ],
+      "dependency_hint": "needs a C11 compiler, make, Python 3, zlib, libm, and pthreads",
+      "capabilities": [
+        "kitty-graphics",
+        "kitty-keyboard",
+        "kitty-mouse",
+        "audio"
+      ],
+      "launch": {
+        "mode": "terminal",
+        "preferred_size": "960x684"
+      }
+    }
+  ]
 }

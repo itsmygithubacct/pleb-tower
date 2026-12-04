@@ -87,6 +87,7 @@ content: $(CONTENT_HDR)
 
 test-content: $(CONTENT_TOOL) $(CONTENT_SRC)
 	$(PYTHON) $(CONTENT_TOOL) --check
+	$(PYTHON) tools/check_packaging.py
 
 build/%.o: src/%.c $(CONTENT_HDR) | build
 	$(CC) $(CPPFLAGS) $(CFLAGS) -c -o $@ $<

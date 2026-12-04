@@ -86,8 +86,10 @@ The first wave waits while you build. Pause to set volume, change motion effects
 - [python-sound-generator](https://github.com/itsmygithubacct/python-sound-generator#readme)
   renders the sound effects in `tools/generate_audio.py`.
 - [kilix-content](https://github.com/itsmygithubacct/kilix-content#readme) holds
-  the catalog entry that installs it; `packaging/kilix-content.json` is this
-  repository's own description of that entry.
+  the catalog entry that installs it. `packaging/kilix-content.json` mirrors
+  that entry; the catalog stays authoritative, and the mirrored `ref` is the
+  commit the catalog last pinned. `make test-content` checks the rest of the
+  row against this repository.
 - [kilix-games](https://github.com/itsmygithubacct/kilix-games#readme) holds the
   other Kilix games.
 
