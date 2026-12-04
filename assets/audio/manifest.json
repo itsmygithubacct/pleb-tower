@@ -3114,9 +3114,31 @@
         "sfx/build/mode_02.wav",
         "sfx/build/mode_03.wav"
       ],
-      "gain": 1.0,
+      "gains": [
+        2.0,
+        1.9792,
+        2.0
+      ],
       "loop": false,
+      "loudness": [
+        {
+          "integrated_lufs": -30.61,
+          "momentary_max_lufs": -30.61,
+          "peak": 0.28183
+        },
+        {
+          "integrated_lufs": -29.93,
+          "momentary_max_lufs": -29.93,
+          "peak": 0.28183
+        },
+        {
+          "integrated_lufs": -30.39,
+          "momentary_max_lufs": -30.39,
+          "peak": 0.28183
+        }
+      ],
       "max_instances": 4,
+      "mix_tier": "interface",
       "priority": 50,
       "stable_id": 14,
       "variations": 3
@@ -3128,9 +3150,19 @@
       "files": [
         "sfx/build/place.wav"
       ],
-      "gain": 1.0,
+      "gains": [
+        0.9173
+      ],
       "loop": false,
+      "loudness": [
+        {
+          "integrated_lufs": -17.53,
+          "momentary_max_lufs": -16.25,
+          "peak": 0.446655
+        }
+      ],
       "max_instances": 4,
+      "mix_tier": "action",
       "priority": 50,
       "stable_id": 10,
       "variations": 1
@@ -3142,9 +3174,19 @@
       "files": [
         "sfx/build/repair.wav"
       ],
-      "gain": 1.0,
+      "gains": [
+        0.862
+      ],
       "loop": false,
+      "loudness": [
+        {
+          "integrated_lufs": -17.82,
+          "momentary_max_lufs": -15.71,
+          "peak": 0.446655
+        }
+      ],
       "max_instances": 4,
+      "mix_tier": "action",
       "priority": 50,
       "stable_id": 13,
       "variations": 1
@@ -3156,9 +3198,19 @@
       "files": [
         "sfx/build/reroute.wav"
       ],
-      "gain": 1.0,
+      "gains": [
+        0.6074
+      ],
       "loop": false,
+      "loudness": [
+        {
+          "integrated_lufs": -16.49,
+          "momentary_max_lufs": -12.67,
+          "peak": 0.398102
+        }
+      ],
       "max_instances": 4,
+      "mix_tier": "action",
       "priority": 62,
       "stable_id": 15,
       "variations": 1
@@ -3170,9 +3222,19 @@
       "files": [
         "sfx/build/sell.wav"
       ],
-      "gain": 1.0,
+      "gains": [
+        0.9817
+      ],
       "loop": false,
+      "loudness": [
+        {
+          "integrated_lufs": -17.45,
+          "momentary_max_lufs": -16.84,
+          "peak": 0.398102
+        }
+      ],
       "max_instances": 4,
+      "mix_tier": "action",
       "priority": 50,
       "stable_id": 12,
       "variations": 1
@@ -3184,9 +3246,19 @@
       "files": [
         "sfx/build/upgrade.wav"
       ],
-      "gain": 1.0,
+      "gains": [
+        0.695
+      ],
       "loop": false,
+      "loudness": [
+        {
+          "integrated_lufs": -15.29,
+          "momentary_max_lufs": -13.84,
+          "peak": 0.50116
+        }
+      ],
       "max_instances": 4,
+      "mix_tier": "action",
       "priority": 60,
       "stable_id": 11,
       "variations": 1
@@ -3200,9 +3272,31 @@
         "sfx/fire/antiair_02.wav",
         "sfx/fire/antiair_03.wav"
       ],
-      "gain": 1.0,
+      "gains": [
+        0.6295,
+        0.6166,
+        0.6138
+      ],
       "loop": false,
+      "loudness": [
+        {
+          "integrated_lufs": -21.09,
+          "momentary_max_lufs": -14.98,
+          "peak": 0.595642
+        },
+        {
+          "integrated_lufs": -20.9,
+          "momentary_max_lufs": -14.8,
+          "peak": 0.595642
+        },
+        {
+          "integrated_lufs": -20.84,
+          "momentary_max_lufs": -14.76,
+          "peak": 0.595642
+        }
+      ],
       "max_instances": 6,
+      "mix_tier": "combat",
       "priority": 50,
       "stable_id": 23,
       "variations": 3
@@ -3214,9 +3308,19 @@
       "files": [
         "sfx/fire/artillery.wav"
       ],
-      "gain": 1.0,
+      "gains": [
+        0.4173
+      ],
       "loop": false,
+      "loudness": [
+        {
+          "integrated_lufs": -18.27,
+          "momentary_max_lufs": -11.41,
+          "peak": 0.749878
+        }
+      ],
       "max_instances": 3,
+      "mix_tier": "combat",
       "priority": 70,
       "stable_id": 21,
       "variations": 1
@@ -3228,9 +3332,19 @@
       "files": [
         "sfx/fire/control.wav"
       ],
-      "gain": 1.0,
+      "gains": [
+        0.691
+      ],
       "loop": false,
+      "loudness": [
+        {
+          "integrated_lufs": -15.86,
+          "momentary_max_lufs": -15.79,
+          "peak": 0.446655
+        }
+      ],
       "max_instances": 4,
+      "mix_tier": "combat",
       "priority": 50,
       "stable_id": 22,
       "variations": 1
@@ -3242,9 +3356,19 @@
       "files": [
         "sfx/fire/disable.wav"
       ],
-      "gain": 1.0,
+      "gains": [
+        0.342
+      ],
       "loop": false,
+      "loudness": [
+        {
+          "integrated_lufs": -14.16,
+          "momentary_max_lufs": -9.68,
+          "peak": 0.630951
+        }
+      ],
       "max_instances": 4,
+      "mix_tier": "combat",
       "priority": 68,
       "stable_id": 24,
       "variations": 1
@@ -3258,9 +3382,31 @@
         "sfx/fire/rapid_02.wav",
         "sfx/fire/rapid_03.wav"
       ],
-      "gain": 1.0,
+      "gains": [
+        1.2232,
+        1.2618,
+        1.2232
+      ],
       "loop": false,
+      "loudness": [
+        {
+          "integrated_lufs": -23.5,
+          "momentary_max_lufs": -20.75,
+          "peak": 0.562317
+        },
+        {
+          "integrated_lufs": -23.75,
+          "momentary_max_lufs": -21.02,
+          "peak": 0.562317
+        },
+        {
+          "integrated_lufs": -23.47,
+          "momentary_max_lufs": -20.75,
+          "peak": 0.562317
+        }
+      ],
       "max_instances": 6,
+      "mix_tier": "combat",
       "priority": 50,
       "stable_id": 20,
       "variations": 3
@@ -3274,9 +3420,31 @@
         "sfx/fixture/critical_02.wav",
         "sfx/fixture/critical_03.wav"
       ],
-      "gain": 1.0,
+      "gains": [
+        0.9258,
+        0.9817,
+        1.0139
+      ],
       "loop": false,
+      "loudness": [
+        {
+          "integrated_lufs": -13.92,
+          "momentary_max_lufs": -13.33,
+          "peak": 0.50116
+        },
+        {
+          "integrated_lufs": -14.41,
+          "momentary_max_lufs": -13.84,
+          "peak": 0.50116
+        },
+        {
+          "integrated_lufs": -14.57,
+          "momentary_max_lufs": -14.12,
+          "peak": 0.50116
+        }
+      ],
       "max_instances": 2,
+      "mix_tier": "alert",
       "priority": 78,
       "stable_id": 51,
       "variations": 3
@@ -3290,9 +3458,31 @@
         "sfx/fixture/destroyed_02.wav",
         "sfx/fixture/destroyed_03.wav"
       ],
-      "gain": 1.0,
+      "gains": [
+        0.4903,
+        0.4898,
+        0.4887
+      ],
       "loop": false,
+      "loudness": [
+        {
+          "integrated_lufs": -15.06,
+          "momentary_max_lufs": -7.81,
+          "peak": 0.749878
+        },
+        {
+          "integrated_lufs": -15.19,
+          "momentary_max_lufs": -7.8,
+          "peak": 0.749878
+        },
+        {
+          "integrated_lufs": -15.35,
+          "momentary_max_lufs": -7.78,
+          "peak": 0.749878
+        }
+      ],
       "max_instances": 4,
+      "mix_tier": "alert",
       "priority": 88,
       "stable_id": 52,
       "variations": 3
@@ -3306,9 +3496,31 @@
         "sfx/fixture/hit_02.wav",
         "sfx/fixture/hit_03.wav"
       ],
-      "gain": 1.0,
+      "gains": [
+        1.3002,
+        1.2779,
+        1.2633
+      ],
       "loop": false,
+      "loudness": [
+        {
+          "integrated_lufs": -21.28,
+          "momentary_max_lufs": -21.28,
+          "peak": 0.562317
+        },
+        {
+          "integrated_lufs": -21.13,
+          "momentary_max_lufs": -21.13,
+          "peak": 0.562317
+        },
+        {
+          "integrated_lufs": -21.03,
+          "momentary_max_lufs": -21.03,
+          "peak": 0.562317
+        }
+      ],
       "max_instances": 7,
+      "mix_tier": "combat",
       "priority": 50,
       "stable_id": 50,
       "variations": 3
@@ -3322,9 +3534,31 @@
         "sfx/fixture/repaired_02.wav",
         "sfx/fixture/repaired_03.wav"
       ],
-      "gain": 1.0,
+      "gains": [
+        0.7647,
+        0.7295,
+        0.7674
+      ],
       "loop": false,
+      "loudness": [
+        {
+          "integrated_lufs": -16.78,
+          "momentary_max_lufs": -14.67,
+          "peak": 0.50116
+        },
+        {
+          "integrated_lufs": -16.36,
+          "momentary_max_lufs": -14.26,
+          "peak": 0.50116
+        },
+        {
+          "integrated_lufs": -16.91,
+          "momentary_max_lufs": -14.7,
+          "peak": 0.50116
+        }
+      ],
       "max_instances": 4,
+      "mix_tier": "action",
       "priority": 60,
       "stable_id": 53,
       "variations": 3
@@ -3338,9 +3572,31 @@
         "sfx/impact/deflect_02.wav",
         "sfx/impact/deflect_03.wav"
       ],
-      "gain": 1.0,
+      "gains": [
+        0.5278,
+        0.5111,
+        0.5206
+      ],
       "loop": false,
+      "loudness": [
+        {
+          "integrated_lufs": -16.14,
+          "momentary_max_lufs": -13.45,
+          "peak": 0.562317
+        },
+        {
+          "integrated_lufs": -15.86,
+          "momentary_max_lufs": -13.17,
+          "peak": 0.562317
+        },
+        {
+          "integrated_lufs": -16.04,
+          "momentary_max_lufs": -13.33,
+          "peak": 0.562317
+        }
+      ],
       "max_instances": 7,
+      "mix_tier": "combat",
       "priority": 50,
       "stable_id": 33,
       "variations": 3
@@ -3354,9 +3610,31 @@
         "sfx/impact/hardened_02.wav",
         "sfx/impact/hardened_03.wav"
       ],
-      "gain": 1.0,
+      "gains": [
+        1.7784,
+        1.1641,
+        1.7784
+      ],
       "loop": false,
+      "loudness": [
+        {
+          "integrated_lufs": -33.0,
+          "momentary_max_lufs": -27.99,
+          "peak": 0.562317
+        },
+        {
+          "integrated_lufs": -20.32,
+          "momentary_max_lufs": -20.32,
+          "peak": 0.562317
+        },
+        {
+          "integrated_lufs": -31.21,
+          "momentary_max_lufs": -26.72,
+          "peak": 0.562317
+        }
+      ],
       "max_instances": 7,
+      "mix_tier": "combat",
       "priority": 50,
       "stable_id": 35,
       "variations": 3
@@ -3370,9 +3648,31 @@
         "sfx/impact/impact_02.wav",
         "sfx/impact/impact_03.wav"
       ],
-      "gain": 1.0,
+      "gains": [
+        1.7784,
+        1.7784,
+        0.878
+      ],
       "loop": false,
+      "loudness": [
+        {
+          "integrated_lufs": -31.87,
+          "momentary_max_lufs": -26.41,
+          "peak": 0.562317
+        },
+        {
+          "integrated_lufs": -30.42,
+          "momentary_max_lufs": -24.81,
+          "peak": 0.562317
+        },
+        {
+          "integrated_lufs": -17.87,
+          "momentary_max_lufs": -17.87,
+          "peak": 0.562317
+        }
+      ],
       "max_instances": 8,
+      "mix_tier": "combat",
       "priority": 50,
       "stable_id": 30,
       "variations": 3
@@ -3386,9 +3686,31 @@
         "sfx/impact/pierce_02.wav",
         "sfx/impact/pierce_03.wav"
       ],
-      "gain": 1.0,
+      "gains": [
+        0.859,
+        1.3137,
+        0.6434
+      ],
       "loop": false,
+      "loudness": [
+        {
+          "integrated_lufs": -17.68,
+          "momentary_max_lufs": -17.68,
+          "peak": 0.668335
+        },
+        {
+          "integrated_lufs": -26.8,
+          "momentary_max_lufs": -21.37,
+          "peak": 0.668335
+        },
+        {
+          "integrated_lufs": -18.0,
+          "momentary_max_lufs": -15.17,
+          "peak": 0.668335
+        }
+      ],
       "max_instances": 6,
+      "mix_tier": "combat",
       "priority": 50,
       "stable_id": 31,
       "variations": 3
@@ -3402,9 +3724,31 @@
         "sfx/impact/shield_break_02.wav",
         "sfx/impact/shield_break_03.wav"
       ],
-      "gain": 1.0,
+      "gains": [
+        0.6622,
+        0.6317,
+        0.6259
+      ],
       "loop": false,
+      "loudness": [
+        {
+          "integrated_lufs": -17.8,
+          "momentary_max_lufs": -15.42,
+          "peak": 0.630951
+        },
+        {
+          "integrated_lufs": -17.41,
+          "momentary_max_lufs": -15.01,
+          "peak": 0.630951
+        },
+        {
+          "integrated_lufs": -17.32,
+          "momentary_max_lufs": -14.93,
+          "peak": 0.630951
+        }
+      ],
       "max_instances": 4,
+      "mix_tier": "combat",
       "priority": 65,
       "stable_id": 34,
       "variations": 3
@@ -3418,9 +3762,31 @@
         "sfx/impact/splash_02.wav",
         "sfx/impact/splash_03.wav"
       ],
-      "gain": 1.0,
+      "gains": [
+        0.874,
+        1.0952,
+        0.9772
+      ],
       "loop": false,
+      "loudness": [
+        {
+          "integrated_lufs": -22.02,
+          "momentary_max_lufs": -17.83,
+          "peak": 0.707916
+        },
+        {
+          "integrated_lufs": -24.7,
+          "momentary_max_lufs": -19.79,
+          "peak": 0.707916
+        },
+        {
+          "integrated_lufs": -22.98,
+          "momentary_max_lufs": -18.8,
+          "peak": 0.707916
+        }
+      ],
       "max_instances": 5,
+      "mix_tier": "combat",
       "priority": 50,
       "stable_id": 32,
       "variations": 3
@@ -3432,9 +3798,19 @@
       "files": [
         "music/boss.wav"
       ],
-      "gain": 0.62,
+      "gains": [
+        0.8356
+      ],
       "loop": true,
+      "loudness": [
+        {
+          "integrated_lufs": -23.44,
+          "momentary_max_lufs": -19.16,
+          "peak": 0.446655
+        }
+      ],
       "max_instances": 1,
+      "mix_tier": "music-boss",
       "priority": 10,
       "scene_id": 4,
       "variations": 1
@@ -3446,9 +3822,19 @@
       "files": [
         "music/build.wav"
       ],
-      "gain": 0.62,
+      "gains": [
+        1.0827
+      ],
       "loop": true,
+      "loudness": [
+        {
+          "integrated_lufs": -27.69,
+          "momentary_max_lufs": -23.29,
+          "peak": 0.316223
+        }
+      ],
       "max_instances": 1,
+      "mix_tier": "music-loop",
       "priority": 10,
       "scene_id": 2,
       "variations": 1
@@ -3460,9 +3846,19 @@
       "files": [
         "music/defeat.wav"
       ],
-      "gain": 0.62,
+      "gains": [
+        1.0827
+      ],
       "loop": false,
+      "loudness": [
+        {
+          "integrated_lufs": -26.69,
+          "momentary_max_lufs": -23.17,
+          "peak": 0.421692
+        }
+      ],
       "max_instances": 1,
+      "mix_tier": "music-sting",
       "priority": 100,
       "scene_id": 6,
       "variations": 1
@@ -3474,9 +3870,19 @@
       "files": [
         "music/title.wav"
       ],
-      "gain": 0.62,
+      "gains": [
+        1.5435
+      ],
       "loop": true,
+      "loudness": [
+        {
+          "integrated_lufs": -30.77,
+          "momentary_max_lufs": -26.05,
+          "peak": 0.28183
+        }
+      ],
       "max_instances": 1,
+      "mix_tier": "music-loop",
       "priority": 10,
       "scene_id": 1,
       "variations": 1
@@ -3488,9 +3894,19 @@
       "files": [
         "music/victory.wav"
       ],
-      "gain": 0.62,
+      "gains": [
+        0.8035
+      ],
       "loop": false,
+      "loudness": [
+        {
+          "integrated_lufs": -24.1,
+          "momentary_max_lufs": -18.0,
+          "peak": 0.50116
+        }
+      ],
       "max_instances": 1,
+      "mix_tier": "music-sting",
       "priority": 100,
       "scene_id": 5,
       "variations": 1
@@ -3502,9 +3918,19 @@
       "files": [
         "music/wave.wav"
       ],
-      "gain": 0.62,
+      "gains": [
+        0.9057
+      ],
       "loop": true,
+      "loudness": [
+        {
+          "integrated_lufs": -26.14,
+          "momentary_max_lufs": -21.14,
+          "peak": 0.375824
+        }
+      ],
       "max_instances": 1,
+      "mix_tier": "music-loop",
       "priority": 10,
       "scene_id": 3,
       "variations": 1
@@ -3516,9 +3942,19 @@
       "files": [
         "sfx/state/campaign_unlock.wav"
       ],
-      "gain": 1.0,
+      "gains": [
+        0.7295
+      ],
       "loop": false,
+      "loudness": [
+        {
+          "integrated_lufs": -13.77,
+          "momentary_max_lufs": -11.26,
+          "peak": 0.630951
+        }
+      ],
       "max_instances": 1,
+      "mix_tier": "alert",
       "priority": 98,
       "stable_id": 67,
       "variations": 1
@@ -3530,9 +3966,19 @@
       "files": [
         "sfx/state/defeat.wav"
       ],
-      "gain": 1.0,
+      "gains": [
+        0.4672
+      ],
       "loop": false,
+      "loudness": [
+        {
+          "integrated_lufs": -10.13,
+          "momentary_max_lufs": -7.39,
+          "peak": 0.668335
+        }
+      ],
       "max_instances": 1,
+      "mix_tier": "alert",
       "priority": 100,
       "stable_id": 65,
       "variations": 1
@@ -3544,9 +3990,19 @@
       "files": [
         "sfx/state/integrity_critical.wav"
       ],
-      "gain": 1.0,
+      "gains": [
+        0.911
+      ],
       "loop": false,
+      "loudness": [
+        {
+          "integrated_lufs": -15.29,
+          "momentary_max_lufs": -13.19,
+          "peak": 0.707916
+        }
+      ],
       "max_instances": 1,
+      "mix_tier": "alert",
       "priority": 96,
       "stable_id": 63,
       "variations": 1
@@ -3560,9 +4016,31 @@
         "sfx/state/integrity_lost_02.wav",
         "sfx/state/integrity_lost_03.wav"
       ],
-      "gain": 1.0,
+      "gains": [
+        1.5904,
+        1.574,
+        1.5631
+      ],
       "loop": false,
+      "loudness": [
+        {
+          "integrated_lufs": -18.03,
+          "momentary_max_lufs": -18.03,
+          "peak": 0.595642
+        },
+        {
+          "integrated_lufs": -17.94,
+          "momentary_max_lufs": -17.94,
+          "peak": 0.595642
+        },
+        {
+          "integrated_lufs": -17.88,
+          "momentary_max_lufs": -17.88,
+          "peak": 0.595642
+        }
+      ],
       "max_instances": 4,
+      "mix_tier": "alert",
       "priority": 82,
       "stable_id": 62,
       "variations": 3
@@ -3574,9 +4052,19 @@
       "files": [
         "sfx/state/pause.wav"
       ],
-      "gain": 1.0,
+      "gains": [
+        0.5808
+      ],
       "loop": false,
+      "loudness": [
+        {
+          "integrated_lufs": -19.28,
+          "momentary_max_lufs": -19.28,
+          "peak": 0.398102
+        }
+      ],
       "max_instances": 1,
+      "mix_tier": "interface",
       "priority": 90,
       "stable_id": 66,
       "variations": 1
@@ -3588,9 +4076,19 @@
       "files": [
         "sfx/state/victory.wav"
       ],
-      "gain": 1.0,
+      "gains": [
+        0.6516
+      ],
       "loop": false,
+      "loudness": [
+        {
+          "integrated_lufs": -11.92,
+          "momentary_max_lufs": -10.28,
+          "peak": 0.749878
+        }
+      ],
       "max_instances": 1,
+      "mix_tier": "alert",
       "priority": 100,
       "stable_id": 64,
       "variations": 1
@@ -3602,9 +4100,19 @@
       "files": [
         "sfx/state/wave_cleared.wav"
       ],
-      "gain": 1.0,
+      "gains": [
+        0.8472
+      ],
       "loop": false,
+      "loudness": [
+        {
+          "integrated_lufs": -13.52,
+          "momentary_max_lufs": -12.56,
+          "peak": 0.562317
+        }
+      ],
       "max_instances": 1,
+      "mix_tier": "alert",
       "priority": 85,
       "stable_id": 61,
       "variations": 1
@@ -3616,9 +4124,19 @@
       "files": [
         "sfx/state/wave_incoming.wav"
       ],
-      "gain": 1.0,
+      "gains": [
+        1.1376
+      ],
       "loop": false,
+      "loudness": [
+        {
+          "integrated_lufs": -17.6,
+          "momentary_max_lufs": -15.12,
+          "peak": 0.630951
+        }
+      ],
       "max_instances": 1,
+      "mix_tier": "alert",
       "priority": 90,
       "stable_id": 60,
       "variations": 1
@@ -3630,9 +4148,19 @@
       "files": [
         "sfx/ui/cancel.wav"
       ],
-      "gain": 1.0,
+      "gains": [
+        0.8327
+      ],
       "loop": false,
+      "loudness": [
+        {
+          "integrated_lufs": -22.41,
+          "momentary_max_lufs": -22.41,
+          "peak": 0.316223
+        }
+      ],
       "max_instances": 4,
+      "mix_tier": "interface",
       "priority": 65,
       "stable_id": 3,
       "variations": 1
@@ -3644,9 +4172,19 @@
       "files": [
         "sfx/ui/confirm.wav"
       ],
-      "gain": 1.0,
+      "gains": [
+        0.871
+      ],
       "loop": false,
+      "loudness": [
+        {
+          "integrated_lufs": -22.8,
+          "momentary_max_lufs": -22.8,
+          "peak": 0.354797
+        }
+      ],
       "max_instances": 4,
+      "mix_tier": "interface",
       "priority": 65,
       "stable_id": 2,
       "variations": 1
@@ -3660,9 +4198,31 @@
         "sfx/ui/cursor_02.wav",
         "sfx/ui/cursor_03.wav"
       ],
-      "gain": 1.0,
+      "gains": [
+        2.0,
+        2.0,
+        2.0
+      ],
       "loop": false,
+      "loudness": [
+        {
+          "integrated_lufs": -34.1,
+          "momentary_max_lufs": -34.1,
+          "peak": 0.25119
+        },
+        {
+          "integrated_lufs": -34.5,
+          "momentary_max_lufs": -34.5,
+          "peak": 0.25119
+        },
+        {
+          "integrated_lufs": -34.27,
+          "momentary_max_lufs": -34.27,
+          "peak": 0.25119
+        }
+      ],
       "max_instances": 4,
+      "mix_tier": "tick",
       "priority": 50,
       "stable_id": 1,
       "variations": 3
@@ -3676,9 +4236,31 @@
         "sfx/ui/invalid_02.wav",
         "sfx/ui/invalid_03.wav"
       ],
-      "gain": 1.0,
+      "gains": [
+        0.8902,
+        0.88,
+        0.9099
+      ],
       "loop": false,
+      "loudness": [
+        {
+          "integrated_lufs": -22.99,
+          "momentary_max_lufs": -22.99,
+          "peak": 0.354797
+        },
+        {
+          "integrated_lufs": -22.89,
+          "momentary_max_lufs": -22.89,
+          "peak": 0.354797
+        },
+        {
+          "integrated_lufs": -23.18,
+          "momentary_max_lufs": -23.18,
+          "peak": 0.354797
+        }
+      ],
       "max_instances": 4,
+      "mix_tier": "interface",
       "priority": 70,
       "stable_id": 4,
       "variations": 3
@@ -3690,9 +4272,19 @@
       "files": [
         "sfx/unit/boss_entrance.wav"
       ],
-      "gain": 1.0,
+      "gains": [
+        1.0268
+      ],
       "loop": false,
+      "loudness": [
+        {
+          "integrated_lufs": -22.12,
+          "momentary_max_lufs": -14.23,
+          "peak": 0.749878
+        }
+      ],
       "max_instances": 1,
+      "mix_tier": "alert",
       "priority": 95,
       "stable_id": 43,
       "variations": 1
@@ -3704,9 +4296,19 @@
       "files": [
         "sfx/unit/boss_split.wav"
       ],
-      "gain": 1.0,
+      "gains": [
+        0.861
+      ],
       "loop": false,
+      "loudness": [
+        {
+          "integrated_lufs": -13.59,
+          "momentary_max_lufs": -12.7,
+          "peak": 0.668335
+        }
+      ],
       "max_instances": 4,
+      "mix_tier": "alert",
       "priority": 85,
       "stable_id": 44,
       "variations": 1
@@ -3720,9 +4322,31 @@
         "sfx/unit/death_02.wav",
         "sfx/unit/death_03.wav"
       ],
-      "gain": 1.0,
+      "gains": [
+        0.8366,
+        0.8502,
+        0.8035
+      ],
       "loop": false,
+      "loudness": [
+        {
+          "integrated_lufs": -19.64,
+          "momentary_max_lufs": -17.45,
+          "peak": 0.50116
+        },
+        {
+          "integrated_lufs": -19.81,
+          "momentary_max_lufs": -17.59,
+          "peak": 0.50116
+        },
+        {
+          "integrated_lufs": -19.34,
+          "momentary_max_lufs": -17.1,
+          "peak": 0.50116
+        }
+      ],
       "max_instances": 8,
+      "mix_tier": "combat",
       "priority": 50,
       "stable_id": 41,
       "variations": 3
@@ -3736,9 +4360,31 @@
         "sfx/unit/emit_02.wav",
         "sfx/unit/emit_03.wav"
       ],
-      "gain": 1.0,
+      "gains": [
+        0.3495,
+        0.3338,
+        0.3408
+      ],
       "loop": false,
+      "loudness": [
+        {
+          "integrated_lufs": -12.84,
+          "momentary_max_lufs": -9.87,
+          "peak": 0.562317
+        },
+        {
+          "integrated_lufs": -12.42,
+          "momentary_max_lufs": -9.47,
+          "peak": 0.562317
+        },
+        {
+          "integrated_lufs": -12.62,
+          "momentary_max_lufs": -9.65,
+          "peak": 0.562317
+        }
+      ],
       "max_instances": 4,
+      "mix_tier": "combat",
       "priority": 50,
       "stable_id": 45,
       "variations": 3
@@ -3752,9 +4398,31 @@
         "sfx/unit/spawn_02.wav",
         "sfx/unit/spawn_03.wav"
       ],
-      "gain": 1.0,
+      "gains": [
+        0.9683,
+        0.8821,
+        1.0093
+      ],
       "loop": false,
+      "loudness": [
+        {
+          "integrated_lufs": -19.77,
+          "momentary_max_lufs": -18.72,
+          "peak": 0.398102
+        },
+        {
+          "integrated_lufs": -18.94,
+          "momentary_max_lufs": -17.91,
+          "peak": 0.398102
+        },
+        {
+          "integrated_lufs": -20.08,
+          "momentary_max_lufs": -19.08,
+          "peak": 0.398102
+        }
+      ],
       "max_instances": 6,
+      "mix_tier": "combat",
       "priority": 50,
       "stable_id": 40,
       "variations": 3
@@ -3768,9 +4436,31 @@
         "sfx/unit/split_02.wav",
         "sfx/unit/split_03.wav"
       ],
-      "gain": 1.0,
+      "gains": [
+        0.7603,
+        0.7898,
+        0.7508
+      ],
       "loop": false,
+      "loudness": [
+        {
+          "integrated_lufs": -18.51,
+          "momentary_max_lufs": -16.62,
+          "peak": 0.50116
+        },
+        {
+          "integrated_lufs": -19.01,
+          "momentary_max_lufs": -16.95,
+          "peak": 0.50116
+        },
+        {
+          "integrated_lufs": -18.56,
+          "momentary_max_lufs": -16.51,
+          "peak": 0.50116
+        }
+      ],
       "max_instances": 6,
+      "mix_tier": "combat",
       "priority": 50,
       "stable_id": 42,
       "variations": 3
@@ -3784,9 +4474,31 @@
         "sfx/unit/suppressor_halt_02.wav",
         "sfx/unit/suppressor_halt_03.wav"
       ],
-      "gain": 1.0,
+      "gains": [
+        1.1311,
+        1.1574,
+        1.1803
+      ],
       "loop": false,
+      "loudness": [
+        {
+          "integrated_lufs": -20.07,
+          "momentary_max_lufs": -20.07,
+          "peak": 0.446655
+        },
+        {
+          "integrated_lufs": -20.27,
+          "momentary_max_lufs": -20.27,
+          "peak": 0.446655
+        },
+        {
+          "integrated_lufs": -20.44,
+          "momentary_max_lufs": -20.44,
+          "peak": 0.446655
+        }
+      ],
       "max_instances": 4,
+      "mix_tier": "combat",
       "priority": 62,
       "stable_id": 46,
       "variations": 3
@@ -3807,6 +4519,24 @@
     "rebuild": "python3 tools/generate_audio.py",
     "revision": "476ea448f9e60ac6a805a77c9d77806c6cf81280",
     "seed_scheme": "stable-v2"
+  },
+  "mix": {
+    "gain_range": [
+      0.2,
+      2.0
+    ],
+    "method": "ITU-R BS.1770 K-weighting; music by gated integrated loudness, effects by the loudest 400 ms momentary block",
+    "peak_ceiling": 1.0,
+    "tiers_lufs": {
+      "action": -17.0,
+      "alert": -14.0,
+      "combat": -19.0,
+      "interface": -24.0,
+      "music-boss": -25.0,
+      "music-loop": -27.0,
+      "music-sting": -26.0,
+      "tick": -28.0
+    }
   },
   "provenance": "provenance.json",
   "schema_version": 1,

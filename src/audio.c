@@ -51,11 +51,21 @@ static bool init_audio(bool offline)
     return true;
 }
 
+float pt_audio_volume_gain(float level)
+{
+    if (!isfinite(level) || level <= 0.0f) return 0.0f;
+    if (level >= 1.0f) return 1.0f;
+    return level * level;
+}
+
 void pt_audio_apply_settings(const pt_settings *settings)
 {
-    kilix_game_audio_set_bus(&audio, KILIX_GAME_AUDIO_BUS_MUSIC, 0.62f * settings->gain_music);
-    kilix_game_audio_set_bus(&audio, KILIX_GAME_AUDIO_BUS_SFX, 0.6f * settings->gain_sfx);
-    kilix_game_audio_set_bus(&audio, KILIX_GAME_AUDIO_BUS_UI, settings->gain_ui);
+    kilix_game_audio_set_bus(&audio, KILIX_GAME_AUDIO_BUS_MUSIC,
+                             0.62f * pt_audio_volume_gain(settings->gain_music));
+    kilix_game_audio_set_bus(&audio, KILIX_GAME_AUDIO_BUS_SFX,
+                             0.6f * pt_audio_volume_gain(settings->gain_sfx));
+    kilix_game_audio_set_bus(&audio, KILIX_GAME_AUDIO_BUS_UI,
+                             pt_audio_volume_gain(settings->gain_ui));
 }
 
 bool pt_audio_init(void)

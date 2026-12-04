@@ -135,8 +135,28 @@ static void test_combat_effect_lifecycle(void)
     PT_CHECK(radius_matches, "blast visual uses the actual damage radius");
 }
 
+static void test_volume_steps_are_audibly_distinct(void)
+{
+    float previous_db = -INFINITY;
+
+    PT_CHECK(pt_audio_volume_gain(0.0f) == 0.0f, "volume 0%% is silent");
+    PT_CHECK(pt_audio_volume_gain(1.0f) == 1.0f, "volume 100%% is unity");
+    PT_CHECK(pt_audio_volume_gain(-1.0f) == 0.0f &&
+             pt_audio_volume_gain(NAN) == 0.0f &&
+             pt_audio_volume_gain(2.0f) == 1.0f, "volume is clamped");
+    for (int step = 1; step <= 4; ++step) {
+        float gain = pt_audio_volume_gain(0.25f * (float)step);
+        float db = 20.0f * log10f(gain);
+        PT_CHECK(step == 1 || db - previous_db >= 4.5f,
+                 "volume step %d is %.1f dB above the previous one",
+                 step * 25, (double)(db - previous_db));
+        previous_db = db;
+    }
+}
+
 void pt_test_feedback(void)
 {
+    test_volume_steps_are_audibly_distinct();
     test_fast_forward_matches_fixed_steps();
     test_campaign_spawn_stats();
     test_combat_effect_lifecycle();

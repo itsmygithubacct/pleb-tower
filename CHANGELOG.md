@@ -11,6 +11,14 @@
   Mast, and clears at 20/20; the old order never afforded its mast.
 - `--simulate` accepts `--health PERCENT`, and `make balance` requires every
   reviewed order to clear at 105% enemy health.
+- Leveled the sound mix. Every cue variant now has a measured gain that
+  brings it to its tier: alerts above purchases, purchases above combat,
+  combat above menus. Variants of one impact no longer differ by up to 8 dB,
+  the frequent artillery and disable shots no longer drown out wave alerts,
+  and the title music is no longer 7 dB quieter than the boss music.
+  `make verify-audio` checks the policy.
+- The volume setting follows a squared taper, so each 25% step is clearly
+  audible. 75% used to be only 2.5 dB below 100%.
 
 ### Fixed
 

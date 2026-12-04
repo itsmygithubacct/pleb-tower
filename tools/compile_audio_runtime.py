@@ -25,11 +25,13 @@ def compile_manifest() -> str:
         cue = cues[name]
         if len(cue["files"]) > 8:
             raise ValueError(f"too many variations for {name}")
+        if len(cue["gains"]) != len(cue["files"]):
+            raise ValueError(f"one mix gain per variant required: {name}")
         if not name.startswith("music.") and cue["stable_id"] != ids["cues"][name]:
             raise ValueError(f"stable cue ID mismatch: {name}")
         for variant, file in enumerate(cue["files"]):
             out.append(f'    {{{slot}u, {variant}u, "audio/{file}", '
-                       f'{float(cue["gain"]):.6f}f, 1.0f, true}},')
+                       f'{float(cue["gains"][variant]):.6f}f, 1.0f, true}},')
     out += ["};", "static const kilix_game_music_scene_spec scene_specs[] = {"]
     for name, scene in ids["scenes"].items():
         cue_name = f"music.{name}"

@@ -432,6 +432,9 @@ typedef struct pt_settings {
 const pt_settings *pt_input_settings(void);
 unsigned pt_difficulty_health(uint8_t difficulty);
 void pt_audio_apply_settings(const pt_settings *settings);
+/* Bus gain for a 0..1 volume setting. Squared, so the pause menu's quarter
+ * steps land about 12, 7 and 5 dB apart instead of 6, 3.5 and 2.5. */
+float pt_audio_volume_gain(float level);
 void pt_settings_defaults(pt_settings *settings);
 bool pt_save_load_settings(pt_settings *settings);
 bool pt_save_store_settings(const pt_settings *settings);

@@ -21,6 +21,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Sequence
 
+import audio_mix
+
 
 SAMPLE_RATE = 44_100
 BASE_SEED = 0x504C4542544F5745  # "PLEBTOWE"; stable-v2 derives every take.
@@ -1415,6 +1417,7 @@ def build(
         "artifacts": artifacts,
         "provenance": "provenance.json",
     }
+    audio_mix.apply(manifest, output)
     manifest_path = output / "manifest.json"
     manifest_path.write_text(
         json.dumps(manifest, indent=2, sort_keys=True) + "\n",

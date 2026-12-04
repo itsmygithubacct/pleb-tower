@@ -11,7 +11,7 @@ make test-content    # content compiler, 23 validation rules
 make graphics        # cook atlases from immutable masters
 make verify-graphics # manifest, dimensions, checksums
 make audio           # rebuild the sound bank
-make verify-audio    # format, hashes, levels, loop seams
+make verify-audio    # format, hashes, levels, loop seams, mix policy
 make balance         # strategies against the shipping C combat code
 make test-terminal   # real PTY, decoded Kitty frames, mouse, resize, clean exit
 make release-gate    # tests, sanitizers, asset verification, balance, terminal
@@ -39,3 +39,26 @@ reviewable frames and an audio preview into `build/`.
 fixture sets, both rosters and the map-specific wave scripts. `tools/compile_content.py`
 validates geometry, campaign overrides, waves and stable map slots and generates a C header. Generated content is
 never checked in.
+
+## Audio mix
+
+`tools/audio_mix.py` levels the bank without rewriting any WAV. It measures
+every variant with BS.1770 K-weighting: music by gated integrated loudness and
+effects by their loudest 400 ms block. Each cue belongs to a tier, and each
+variant gets its own runtime gain (0.2 to 2.0, peaks kept under full scale) that
+brings it to that tier's target:
+
+| Tier | Target (LUFS) | Cues |
+|---|---|---|
+| alert | -14 | wave, integrity, boss, outcome and fixture-loss alerts |
+| action | -17 | placing, upgrading, selling, repairing, rerouting |
+| combat | -19 | weapons, impacts, enemy spawns, deaths and chatter |
+| interface | -24 | confirm, cancel, invalid, mode and pause |
+| tick | -28 | the cursor |
+| music | -27 loops, -25 boss, -26 stings | the score |
+
+`make audio` applies the policy as it writes the manifest, and
+`python3 tools/audio_mix.py --write` re-levels an existing bank.
+`make verify-audio` remeasures every file and fails if a gain no longer follows
+the policy; `--report` prints the table. The pause menu's volume is squared
+before it reaches the buses, so its 25% steps sit about 12, 7 and 5 dB apart.

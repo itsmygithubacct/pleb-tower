@@ -16,6 +16,8 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any, Sequence
 
+import audio_mix
+
 
 SAMPLE_RATE = 44_100
 GAME_ROOT = Path(__file__).resolve().parents[1]
@@ -537,6 +539,9 @@ def verify(
         )
 
     _verify_cues(manifest, artifacts, stable)
+    mix_problems = audio_mix.check(manifest, audio_root)
+    if mix_problems:
+        raise AuditError("mix policy: " + "; ".join(mix_problems[:8]))
     _verify_sources(
         manifest,
         provenance,
