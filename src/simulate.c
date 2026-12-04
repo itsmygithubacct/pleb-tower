@@ -302,6 +302,15 @@ static void print_invalid_result(uint8_t campaign)
         campaign);
 }
 
+static unsigned int simulate_health_percent = 100u;
+
+bool pt_simulate_set_health_percent(unsigned int percent)
+{
+    if (percent < PT_SIM_HEALTH_MIN || percent > PT_SIM_HEALTH_MAX) return false;
+    simulate_health_percent = percent;
+    return true;
+}
+
 int pt_simulate_run(uint8_t campaign, const pt_sim_order_entry *order,
                     size_t order_count, bool verbose)
 {
@@ -327,6 +336,7 @@ int pt_simulate_map_run(uint8_t map, uint8_t campaign, const pt_sim_order_entry 
     campaign_definition = pt_campaign_on_map(map, campaign);
     pt_game_init_map(&game, map, campaign, PT_SIM_SEED);
     game.headless = true;
+    game.units.health_percent = simulate_health_percent;
 
     while (game.phase == PT_PHASE_BUILD || game.phase == PT_PHASE_WAVE) {
         const pt_wave_def *wave;
@@ -453,13 +463,13 @@ int pt_simulate_map_run(uint8_t map, uint8_t campaign, const pt_sim_order_entry 
             " unspent=%" PRId32 " fixtures_lost=%" PRIu32
             " seconds=%.3f orders_failed=%" PRIu32
             " unit_overflow=%" PRIu32 " projectile_overflow=%" PRIu32
-            "\n",
+            " health=%u\n",
             game.economy.integrity, game.economy.integrity_max,
             game.economy.earned_total, game.economy.spent_total,
             game.economy.currency, game.fixtures_lost,
             (double)total_wave_ticks / (double)PT_TICK_HZ,
             total_order_failures, game.units.overflow,
-            game.projectiles.overflow);
+            game.projectiles.overflow, game.units.health_percent);
         return result;
     }
 }

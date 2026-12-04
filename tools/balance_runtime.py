@@ -5,6 +5,10 @@ Reviewed winning orders live in content/build_orders.json. Each order is a
 spending priority: unaffordable placements, upgrades and repairs are skipped, and destroyed
 fixtures can be rebuilt by later entries. Waves are called early, as in the
 player-flow tests. Deliberately incomplete strategies must still lose.
+
+Each reviewed order must also clear with enemies at HEADROOM_PERCENT of their
+authored health, so no district rests on a single exact outcome (a Salt Steps
+boss that barely died at 100% and ended the run at 105% motivated this).
 """
 import argparse
 import json
@@ -16,6 +20,17 @@ import tempfile
 from balance_sim import HOLDOUT_ORDERS
 
 ROOT = Path(__file__).resolve().parents[1]
+HEADROOM_PERCENT = 105
+
+
+def simulate(level, campaign_index, kinds, priority, health=100):
+    with tempfile.NamedTemporaryFile(mode="w", suffix=".order") as file:
+        for wave, pad, kind, tier in priority:
+            file.write(f"{wave} {pad} {kinds[kind]} {tier}\n")
+        file.flush()
+        return subprocess.run([str(ROOT / "pleb-tower"), "--map", level["id"], "--health", str(health),
+                               "--simulate", str(campaign_index), file.name],
+                              capture_output=True, text=True, timeout=30)
 
 
 def main():
@@ -34,13 +49,7 @@ def main():
                 table.update({k: v for k, v in HOLDOUT_ORDERS.items() if k != "optimal"})
             kinds = {f["id"]: i for i, f in enumerate(campaign["fixtures"])}
             for name, priority in table.items():
-                with tempfile.NamedTemporaryFile(mode="w", suffix=".order") as file:
-                    for wave, pad, kind, tier in priority:
-                        file.write(f"{wave} {pad} {kinds[kind]} {tier}\n")
-                    file.flush()
-                    result = subprocess.run([str(ROOT / "pleb-tower"), "--map", level["id"], "--simulate",
-                                             str(campaign_index), file.name],
-                                            capture_output=True, text=True, timeout=30)
+                result = simulate(level, campaign_index, kinds, priority)
                 lines = result.stdout.splitlines()
                 summary = next((line for line in lines if line.startswith("PT_SIM_RESULT")), None)
                 if summary is None or result.returncode not in (0, 1):
@@ -59,6 +68,16 @@ def main():
                     failures.append(f"{campaign['id']}/{name}: stalled or overflowing")
                 if args.verbose:
                     print(result.stdout)
+                if name == "optimal":
+                    harder = simulate(level, campaign_index, kinds, priority, HEADROOM_PERCENT)
+                    summary = next((line for line in harder.stdout.splitlines()
+                                    if line.startswith("PT_SIM_RESULT")), "")
+                    data = dict(re.findall(r"(\w+)=([^ ]+)", summary))
+                    print(f"{level['name']:<11} {campaign['name']:<7} {'at ' + str(HEADROOM_PERCENT) + '% health':<15} "
+                          f"{data.get('status', 'FAILED'):<7} integrity {data.get('integrity', '-')}")
+                    if harder.returncode != 0:
+                        failures.append(f"{level['id']}/{campaign['id']}: reviewed order must clear at "
+                                        f"{HEADROOM_PERCENT}% enemy health")
     for failure in failures:
         print(f"FAIL {failure}")
     return int(bool(failures))

@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+### Changed
+
+- Salt Steps HOLDOUT: the wave 6 Controller has 28% of its base health
+  instead of 32%. It used to die only just in time at Standard, and 5%
+  more enemy health ended the run.
+- The reviewed Salt Steps HOLDOUT order now builds anti-air, a T3 Jammer
+  Mast, and clears at 20/20; the old order never afforded its mast.
+- `--simulate` accepts `--health PERCENT`, and `make balance` requires every
+  reviewed order to clear at 105% enemy health.
+
 ### Fixed
 
 - Starting in a terminal that is still opening its tab no longer fails:

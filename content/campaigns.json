@@ -1756,7 +1756,7 @@
               "index": 6,
               "build_seconds": 12,
               "interval": 1.2,
-              "hp_scale": 0.32,
+              "hp_scale": 0.28,
               "groups": [
                 {
                   "type": "controller",

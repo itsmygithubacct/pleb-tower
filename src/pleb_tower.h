@@ -322,6 +322,12 @@ int pt_simulate_file(uint8_t campaign, const char *path);
 int pt_simulate_map_run(uint8_t map, uint8_t campaign, const pt_sim_order_entry *order,
                         size_t count, bool verbose);
 int pt_simulate_map_file(uint8_t map, uint8_t campaign, const char *path);
+/* Enemy health for later simulations, as a percentage of the authored value
+ * (the pause menu's difficulty uses the same scale). Returns false and keeps
+ * the current value outside PT_SIM_HEALTH_MIN..PT_SIM_HEALTH_MAX. */
+#define PT_SIM_HEALTH_MIN 50u
+#define PT_SIM_HEALTH_MAX 200u
+bool pt_simulate_set_health_percent(unsigned int percent);
 
 /* --------------------------------------------------------------- render -- */
 

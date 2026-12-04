@@ -181,8 +181,35 @@ static void test_campaign_pool_does_not_overflow(uint8_t campaign_index)
              campaign->id);
 }
 
+static void test_health_percent_option(void)
+{
+    char output[PT_SIM_CAPTURE_CAPACITY];
+    size_t output_size = 0u;
+    int result = -1;
+    bool captured;
+
+    PT_CHECK(!pt_simulate_set_health_percent(PT_SIM_HEALTH_MIN - 1u),
+             "simulation health below the minimum is rejected");
+    PT_CHECK(!pt_simulate_set_health_percent(PT_SIM_HEALTH_MAX + 1u),
+             "simulation health above the maximum is rejected");
+    PT_CHECK(pt_simulate_set_health_percent(150u), "150%% health accepted");
+    captured = capture_simulation(
+        0u, NULL, 0u, false, output, &output_size, &result);
+    PT_CHECK(pt_simulate_set_health_percent(100u), "100%% health restored");
+    PT_CHECK(captured, "capture simulation at 150%% health");
+    if (!captured) return;
+    PT_CHECK_EQ_INT(result, 1);
+    PT_CHECK(strstr(output, " health=150\n") != NULL,
+             "result reports the enemy health percentage: %s", output);
+    captured = capture_simulation(
+        0u, NULL, 0u, false, output, &output_size, &result);
+    PT_CHECK(captured && strstr(output, " health=100\n") != NULL,
+             "the default enemy health is the authored value");
+}
+
 void pt_test_simulate(void)
 {
+    test_health_percent_option();
     test_empty_order_loses_on_mass_wave();
     test_trace_is_byte_deterministic();
     test_campaign_pool_does_not_overflow(0u);

@@ -18,12 +18,13 @@ make release-gate    # tests, sanitizers, asset verification, balance, terminal
 ```
 
 The reviewed spending priorities in `content/build_orders.json` run through the
-shipping combat code with real funds, placement, upgrades, and repairs. The standard-difficulty integrity results for HOLDOUT and CORDON are 20/17 on Maple Loop, 20/20 on Rail Yard, 19/20 on Silt Lock and 13/20 on Salt Steps. Salt Steps takes about three to four simulated minutes. The player-input tests complete all eight deployments at mixed speed and verify separate records, unlocks, map selection and restart. Persistence tests cover legacy one- and two-district records. Ground-only, unsupported, and economy-only
+shipping combat code with real funds, placement, upgrades, and repairs. The standard-difficulty integrity results for HOLDOUT and CORDON are 20/17 on Maple Loop, 20/20 on Rail Yard, 19/20 on Silt Lock and 20/20 on Salt Steps. Salt Steps takes about three to four simulated minutes. `make balance` also replays every reviewed order with enemies at 105% of their authored health and requires a clear, so no district hangs on one exact outcome; Maple Loop CORDON is the narrowest at 14/20 there. The player-input tests complete all eight deployments at mixed speed and verify separate records, unlocks, map selection and restart. Persistence tests cover legacy one- and two-district records. Ground-only, unsupported, and economy-only
 HOLDOUT strategies still lose on Maple Loop.
 
 Enemy spawns use their campaign's stats, including the 4,600-health CORDON boss
 and the 6,500-health HOLDOUT boss. The runtime simulator accepts
-`--map rail-yard --simulate 0 plan.order`. Each order line is
+`--map rail-yard --simulate 0 plan.order`, and `--health PERCENT` (50 to 200)
+scales enemy health the way the difficulty setting does (Calm 75, Storm 130). Each order line is
 `wave pad fixture tier`; tier `255` requests a repair. JSON build orders use
 `"action": "repair"` instead of a tier for that action.
 

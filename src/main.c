@@ -195,7 +195,7 @@ static int usage(const char *program)
 {
     fprintf(stderr,
             "usage: %s [--campaign N] [--map ID] [--endless] [--mute]\n"
-            "       %s [--map ID] --simulate N FILE\n"
+            "       %s [--map ID] [--health PERCENT] --simulate N FILE\n"
             "       %s --selftest | --render-test FILE | --audio-test FILE\n",
             program,
             program,
@@ -215,6 +215,7 @@ int main(int argc, char **argv)
     const char *simulation_file = NULL;
     bool direct_campaign = false;
     bool endless = false;
+    bool health_option = false;
 
     if (argc == 2 && strcmp(argv[1], "--selftest") == 0) return selftest();
     if (argc == 3 && strcmp(argv[1], "--render-test") == 0)
@@ -246,6 +247,15 @@ int main(int argc, char **argv)
                 return usage(argv[0]);
             campaign = (uint8_t)(value[0] - '0');
             simulation_file = argv[++i];
+        } else if (strcmp(argv[i], "--health") == 0 && i + 1 < argc) {
+            char *end;
+            const char *value_string = argv[++i];
+            errno = 0;
+            long value = strtol(value_string, &end, 10);
+            if (errno || end == value_string || *end != '\0' || value < 0 ||
+                !pt_simulate_set_health_percent((unsigned int)value))
+                return usage(argv[0]);
+            health_option = true;
         } else if (strcmp(argv[i], "--campaign") == 0 && i + 1 < argc) {
             char *end;
             const char *value_string = argv[++i];
@@ -258,6 +268,7 @@ int main(int argc, char **argv)
         } else return usage(argv[0]);
     }
 
+    if (health_option && simulation_file == NULL) return usage(argv[0]);
     if (simulation_file != NULL) return pt_simulate_map_file(map, campaign, simulation_file);
 
     memset(&host, 0, sizeof host);
