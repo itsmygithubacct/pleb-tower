@@ -46,12 +46,9 @@ static void on_event(kilix_game_host *host, void *user,
 {
     pt_app *self = user;
     kittyin_event mapped = *event;
-    self->title_ticks = 0u;
-    /* Handle the terminal interrupt before translating game controls. */
-    if (event->kind == KITTYIN_EVENT_KEY && kittyts_is_interrupt(&event->data.key)) {
-        kilix_game_host_request_stop(host);
+    if (event->kind == KITTYIN_EVENT_KEY && kittyts_is_interrupt(&event->data.key))
         return;
-    }
+    self->title_ticks = 0u;
     if (event->kind == KITTYIN_EVENT_MOUSE) {
         kittyts_session *session = kilix_game_host_terminal(host);
         int x = event->data.mouse.x;

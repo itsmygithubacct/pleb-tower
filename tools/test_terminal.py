@@ -315,14 +315,21 @@ def check_interrupt(key):
     with tempfile.TemporaryDirectory(prefix="pleb-interrupt-") as profile:
         terminal = Terminal(profile)
         try:
-            terminal.pump(0.8)
-            assert terminal.frame is not None, "no frame before interrupt"
+            terminal.settle()
+            title = terminal.frame[2]
             os.write(terminal.master, b"\x1b[99;5:3u")
             terminal.pump(0.25)
             assert terminal.process.poll() is None, "quit on key release"
             os.write(terminal.master, key)
-            terminal.pump(0.5)
-            assert terminal.process.wait(timeout=3) == 0, "Ctrl+C failed"
+            terminal.settle()
+            assert terminal.process.poll() is None and terminal.frame[2] == title, "Ctrl+C changed title"
+            terminal.key(27)
+            menu = terminal.frame[2]
+            os.write(terminal.master, key)
+            terminal.settle()
+            assert terminal.process.poll() is None and terminal.frame[2] == menu, "Ctrl+C changed menu"
+            terminal.logical_click(20, 138)  # Exit game
+            assert terminal.process.wait(timeout=3) == 0, "menu did not exit"
             assert termios.tcgetattr(terminal.slave) == terminal.initial_termios
         finally:
             terminal.close()
@@ -330,5 +337,5 @@ def check_interrupt(key):
 
 if __name__ == "__main__":
     main()
-    for sequence in (b"\x03", b"\x1b[1089::99;5:1u"):
+    for sequence in (b"\x03", b"\x1b[99;5:1u\x1b[99;5:2u\x1b[99;5:3u", b"\x1b[1089::99;5:1u"):
         check_interrupt(sequence)

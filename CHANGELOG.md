@@ -4,6 +4,8 @@
 
 ### Changed
 
+- Ctrl+C leaves play and menus alone. Esc opens the pause menu, where
+  Exit game closes the game and restores the terminal.
 - Salt Steps HOLDOUT: the wave 6 Controller has 28% of its base health
   instead of 32%. It used to die only just in time at Standard, and 5%
   more enemy health ended the run.

@@ -161,7 +161,7 @@ image and runtime bitmap to catch stale artwork.
 Escape closes an open shop or inspector. On the board it opens the pause menu,
 which offers resume, restart, campaign selection, volume, next-run difficulty, renderer detail, reduced motion and Exit game. Escape on the
 title screen also opens this menu. Q does not quit the game.
-In a terminal, Ctrl+C interrupts play and restores the terminal immediately.
+Ctrl+C leaves the game running. Choose Exit game in the pause menu to quit.
 In zoom mode, keyboard and gamepad movement pan the view; mouse selection
 stays within the current view without moving the camera.
 
