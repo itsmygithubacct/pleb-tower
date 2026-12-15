@@ -17,6 +17,12 @@ make test-terminal   # real PTY, decoded Kitty frames, mouse, resize, clean exit
 make release-gate    # tests, sanitizers, asset verification, balance, terminal
 ```
 
+The audio targets use a checkout of
+[python-sound-generator](https://github.com/itsmygithubacct/python-sound-generator)
+at `../../kilix-apps/python-sound-generator` by default. To use another
+location, run `make verify-audio SOUND_GENERATOR_DIR=../python-sound-generator`.
+The same variable works with `make audio` and `make release-gate`.
+
 The reviewed spending priorities in `content/build_orders.json` run through the
 shipping combat code with real funds, placement, upgrades, and repairs. The standard-difficulty integrity results for HOLDOUT and CORDON are 20/17 on Maple Loop, 20/20 on Rail Yard, 19/20 on Silt Lock and 20/20 on Salt Steps. Salt Steps takes about three to four simulated minutes. `make balance` also replays every reviewed order with enemies at 105% of their authored health and requires a clear, so no district hangs on one exact outcome; Maple Loop CORDON is the narrowest at 14/20 there. The player-input tests complete all eight deployments at mixed speed and verify separate records, unlocks, map selection and restart. Persistence tests cover legacy one- and two-district records. Ground-only, unsupported, and economy-only
 HOLDOUT strategies still lose on Maple Loop.

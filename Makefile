@@ -1,6 +1,7 @@
 CC ?= cc
 NM ?= nm
 PYTHON ?= python3
+SOUND_GENERATOR_DIR ?= ../../kilix-apps/python-sound-generator
 .DEFAULT_GOAL := all
 
 # ---------------------------------------------------------------- libraries --
@@ -132,10 +133,10 @@ verify-graphics:
 	$(PYTHON) tools/compile_graphics.py --check
 
 audio:
-	$(PYTHON) tools/generate_audio.py
+	$(PYTHON) tools/generate_audio.py --generator-root "$(SOUND_GENERATOR_DIR)"
 
 verify-audio:
-	$(PYTHON) tools/verify_audio.py
+	$(PYTHON) tools/verify_audio.py --generator-root "$(SOUND_GENERATOR_DIR)"
 
 balance: $(BIN)
 	$(PYTHON) tools/balance_runtime.py --all
