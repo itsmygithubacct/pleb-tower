@@ -311,5 +311,24 @@ def main():
             terminal.close()
 
 
+def check_interrupt(key):
+    with tempfile.TemporaryDirectory(prefix="pleb-interrupt-") as profile:
+        terminal = Terminal(profile)
+        try:
+            terminal.pump(0.8)
+            assert terminal.frame is not None, "no frame before interrupt"
+            os.write(terminal.master, b"\x1b[99;5:3u")
+            terminal.pump(0.25)
+            assert terminal.process.poll() is None, "quit on key release"
+            os.write(terminal.master, key)
+            terminal.pump(0.5)
+            assert terminal.process.wait(timeout=3) == 0, "Ctrl+C failed"
+            assert termios.tcgetattr(terminal.slave) == terminal.initial_termios
+        finally:
+            terminal.close()
+
+
 if __name__ == "__main__":
     main()
+    for sequence in (b"\x03", b"\x1b[1089::99;5:1u"):
+        check_interrupt(sequence)
